@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yg-italy-website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "env": {
+    "staging": {
+      "name": "yg-italy-website-staging"
+      // Add after provisioning Supabase Hyperdrive:
+      // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<staging-hyperdrive-id>" }]
+    },
+    "production": {
+      "name": "yg-italy-website-production"
+      // Add after provisioning Supabase Hyperdrive:
+      // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<prod-hyperdrive-id>" }]
+    }
+  }
+}

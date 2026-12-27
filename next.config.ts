@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import { defaultLocale } from "./i18n/config";
+
+initOpenNextCloudflareForDev();
 
 const nextConfig: NextConfig = {
   // The root address forwards to the default language. Doing this here keeps

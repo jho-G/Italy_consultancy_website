@@ -3,7 +3,7 @@
 
 | Document property | Value |
 |---|---|
-| Version | 2.1 — Authentication moved from Supabase Auth to NextAuth |
+| Version | 2.2 — File storage moved from Cloudflare R2 to private Supabase Storage |
 | Status | Approved for design and development |
 | Project type | Web-based student consultancy management platform |
 | Primary users | Company administrators, employees (role-based), students |
@@ -12,7 +12,7 @@
 | Proposed framework | Next.js App Router (TypeScript) |
 | Database | PostgreSQL hosted on Supabase (database only; Supabase Auth is not used) |
 | Authentication | NextAuth (`next-auth`, stable 4.x) with Google or email and password |
-| File storage & hosting | Cloudflare R2 (private) & Cloudflare Workers (via OpenNext) |
+| File storage & hosting | Supabase Storage (private) & Cloudflare Workers (via OpenNext) |
 
 > **Scope note:** Payment tracking, payment proof verification, and bank statement handling are explicitly excluded from this platform.
 
@@ -168,12 +168,12 @@ Requirement IDs are stable for development tasks, database migrations, and accep
 
 - **FR-016 — File format & size limits:** Official documents shall be uploaded as PDFs (max **3 MB**). The **Photo** item shall accept JPG or PNG images (max **2 MB**).
 - **FR-017 — Server-side file validation:** Every upload shall be validated server-side beyond browser MIME/extension checks: verify `%PDF-` magic bytes, confirm PDFs parse without corruption or encryption, verify page count >= 1, and validate image magic bytes for Photos.
-- **FR-018 — Private R2 storage:** All uploaded files shall be stored in private Cloudflare R2 buckets using deterministic, student-scoped object keys (`{student_id}/{student_document_id}/{random}.{ext}`).
+- **FR-018 — Private Supabase Storage:** All uploaded files shall be stored in private Supabase Storage buckets using deterministic, student-scoped object keys (`{student_id}/{student_document_id}/{random}.{ext}`).
 - **FR-019 — Document review & upload-on-behalf:** Authorized officers (`documents.review`) shall preview and download assigned students' files via 5-minute signed URLs. Officers with `documents.upload_for_student` may upload files on a student's behalf.
 - **FR-020 — Approval and rejection:** Officers shall approve or reject only the current `under_review` version.
 - **FR-021 — Structured rejection reasons:** Rejecting a document shall require a standardized `reason_key` (`blurry`, `page_missing`, `cut_off`, `wrong_document`, `expired`, `not_readable`, `other`) plus an optional explanatory note.
 - **FR-022 — Replacement & versioning:** Students may upload a replacement file only when an item's status is `missing` or `rejected` (never when `under_review` or `approved`). Each replacement increments `version_no`.
-- **FR-023 — Version retention & review history:** The system shall keep the **current version and 1 previous version** online in R2; older versions may be purged by an admin after backup verification (`purged_at`), while version metadata and `document_reviews` history are retained permanently.
+- **FR-023 — Version retention & review history:** The system shall keep the **current version and 1 previous version** online in Supabase Storage; older versions may be purged by an admin after backup verification (`purged_at`), while version metadata and `document_reviews` history are retained permanently.
 - **FR-024 — Credential-recognition tracking:** For documents requiring recognition (`needs_recognition = true`), officers shall configure and track ordered recognition steps (`issuer_verification`, `translation`, `legalization`, `comparability_statement`, `university_acceptance`) with statuses (`pending`, `in_progress`, `done`, `blocked`, `not_needed`), references, and completion dates.
 - **FR-025 — Student document visibility:** Students shall view their checklist statuses, rejection reasons, recognition step progress, and download their own uploaded files via 5-minute signed URLs.
 
@@ -185,7 +185,7 @@ Document statuses: `missing`, `processing`, `under_review`, `approved`, `rejecte
 - **FR-027 — Multiple applications & cycles:** Authorized officers (`applications.manage`) shall create and manage multiple university/program applications per student across one or more academic years/intakes.
 - **FR-028 — Application tracking & history:** Each application shall track its own status, `assigned_officer`, `internal_ref`, `external_ref`, key dates, and an automatic `application_status_history` log on every status change.
 - **FR-029 — Eligibility letter separation:** `eligibility_letter_on` shall be recorded as an independent date field and shall never automatically advance pre-enrolment status.
-- **FR-030 — Decisions & letters:** Officers shall record admission outcomes (`accepted`, `rejected`, etc.) and upload private decision/eligibility letters (`acceptance_letter`, `rejection_letter`, `eligibility_letter`, `other`) to R2.
+- **FR-030 — Decisions & letters:** Officers shall record admission outcomes (`accepted`, `rejected`, etc.) and upload private decision/eligibility letters (`acceptance_letter`, `rejection_letter`, `eligibility_letter`, `other`) to Supabase Storage.
 - **FR-031 — Granular student visibility:** Staff with `applications.visibility` shall control what students see per application via:
   - `visibility_mode`: `auto` (default: hidden pre-submission, shown from `submitted` onward), `released` (shown immediately), or `hidden` (never shown or counted).
   - Field flags: `hide_university`, `hide_course`, `hide_reference` (default `true`), `release_result` (default `false`; accepted/rejected appear as `under_review` until released), and `release_letters` (default `false`).
@@ -227,7 +227,7 @@ Appointment statuses: `not_scheduled`, `request_in_progress`, `obtained`, `resch
 - **FR-043 — Staff tasks & deduplication:** The system shall support manual and auto-generated staff tasks (`review_document`, `application_deadline_soon`, `scholarship_deadline_soon`, overdue document review) with a unique `dedupe_key` so the same event never creates duplicate tasks.
 - **FR-044 — In-app & email notifications:** The system shall generate in-app notifications (`read_at` tracking) and queue generic transactional emails (via Resend) for key events.
 - **FR-045 — Zero-leak notification rule:** Notification `params` and outgoing emails shall carry only generic keys and safe IDs—**never** university names, course names, or hidden data. The Student Portal resolves display text through visibility-enforcing queries.
-- **FR-046 — Daily automated jobs:** A scheduled daily job shall create 14-day deadline tasks for unsubmitted applications/scholarships, flag documents waiting > 2 working days, send 3-day appointment reminders, and clean up orphaned R2 uploads older than 24 hours.
+- **FR-046 — Daily automated jobs:** A scheduled daily job shall create 14-day deadline tasks for unsubmitted applications/scholarships, flag documents waiting > 2 working days, send 3-day appointment reminders, and clean up orphaned Storage uploads older than 24 hours.
 
 ## 3.10 Dashboards and reporting
 
@@ -294,11 +294,11 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 | Operations & Audit | `tasks`, `notifications`, `email_outbox`, `audit_log`, `app_settings`, `ops_backup_log` |
 
 ### Data integrity rules
-- Store R2 object keys and metadata in PostgreSQL—never raw file bytes.
+- Store Supabase Storage object keys and metadata in PostgreSQL—never raw file bytes.
 - Store status values as canonical English keys (`under_review`), translated in the frontend via `en.json` and `am.json`.
 - `profiles.id` is the application's own user ID; no table references Supabase's `auth.users`.
 - Enforce protected column transitions via PostgreSQL `SECURITY DEFINER` functions with `SET search_path = ''` and revoked table-wide updates.
-- Keep `current` + 1 previous file version in R2; preserve all version metadata and review records permanently.
+- Keep `current` + 1 previous file version in Supabase Storage; preserve all version metadata and review records permanently.
 
 ---
 
@@ -307,9 +307,9 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 ## 7.1 Security
 - **NFR-001:** Cookie-based session management via NextAuth with the JWT session strategy, which its Credentials provider requires. The session signing secret is stored as a server/Worker secret.
 - **NFR-002:** Defense in depth: Next.js Server Actions/Route Handlers check permissions, and PostgreSQL RLS + `SECURITY DEFINER` functions enforce them at the database layer. See NFR-016 for how the database identifies the user.
-- **NFR-003:** Private Cloudflare R2 buckets only; no public bucket URLs.
+- **NFR-003:** Private Supabase Storage buckets only; no public bucket URLs.
 - **NFR-004:** All file downloads use **5-minute (300s) signed URLs** generated only after passing `can_read_file(bucket, path)`.
-- **NFR-005:** Database credentials, the NextAuth secret, the Google client secret, the MFA encryption key, and R2 credentials exist strictly in server/Worker secrets—never in browser bundles or Git.
+- **NFR-005:** Database credentials, the NextAuth secret, the Google client secret, the MFA encryption key, and the Supabase Storage secret key exist strictly in server/Worker secrets—never in browser bundles or Git.
 - **NFR-006:** Server-side file validation verifies magic bytes (`%PDF-` / JPEG / PNG), structure, and non-encryption.
 - **NFR-007:** Automated security tests (`pgTAP` + Vitest) verify cross-student isolation, zero student table access, permission denials (`42501`), and zero-leak notifications. Tests shall also cover session revocation, expired and reused links, login limits, and requests with no database user set.
 - **NFR-016 — User identity in the database:** NextAuth does not provide Supabase's `auth.uid()`. After verifying the session, the server shall run user queries inside a transaction that uses `SET LOCAL ROLE` to select a restricted staff or student role and sets a transaction-local `app.user_id`. RLS policies and functions shall read the user through `current_app_user_id()` and deny access when it is missing. These roles shall not own tables or have `BYPASSRLS`, and the browser shall never connect to the database.
@@ -324,7 +324,7 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 
 ## 7.3 Reliability & Maintainability
 - **NFR-013:** Atomic transactions for multi-step operations.
-- **NFR-014:** Automated weekly encrypted backups (database + R2 files) stored outside Supabase/Cloudflare with periodic restore drills.
+- **NFR-014:** Automated weekly encrypted backups (database + Storage files) stored outside Supabase/Cloudflare with periodic restore drills.
 - **NFR-015:** Modular TypeScript codebase with consistent linting, formatting, and CI test gates (Vitest, pgTAP, Playwright).
 
 ---
@@ -339,7 +339,7 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 | Authentication | NextAuth (`next-auth`, stable 4.x), Google and Credentials providers, JWT sessions | Login, logout, and session cookies |
 | Forms & Validation | React Hook Form + Zod | Client/server schema validation |
 | Data fetching | Next.js Server Components (+ TanStack Query where needed) | Server-first reads, client mutations/caching |
-| File storage | Cloudflare R2 (private buckets) | Private PDF, photo, and decision/summary file storage |
+| File storage | Supabase Storage (private buckets) | Private PDF, photo, and decision/summary file storage (Free tier: 1 GB storage, 5 GB egress/month) |
 | Hosting | Cloudflare Workers (via OpenNext for Cloudflare) | Production Next.js deployment |
 | Transactional email | Resend | Generic privacy-safe update & auth emails |
 | Scheduled jobs | GitHub Actions / Cloudflare Cron Triggers | Daily deadline tasks, reminders, orphan cleanup, backups |
@@ -356,7 +356,7 @@ The initial release is accepted when all of the following pass in staging and au
 2. Administrators can create student accounts (with phone number and degree level), assign/reassign staff across responsibilities, and view assignment history.
 3. Automated DB security tests confirm students have zero direct table access and cannot read another student's records or files.
 4. Staff without a required permission receive authorization errors (`42501`) on both server and database layers.
-5. Bachelor's and Master's checklists seed accurately; students can upload valid PDFs (<= 3 MB) and Photos (JPG/PNG <= 2 MB) to private R2 storage; corrupt, encrypted, oversized, or spoofed files are rejected server-side.
+5. Bachelor's and Master's checklists seed accurately; students can upload valid PDFs (<= 3 MB) and Photos (JPG/PNG <= 2 MB) to private Supabase Storage; corrupt, encrypted, oversized, or spoofed files are rejected server-side.
 6. Document officers can preview via 5-minute signed URLs, approve, or reject with a required `reason_key`, and track credential-recognition steps; replacements create new versions while retaining history.
 7. Admission officers can manage dated university/course intakes, multiple applications per student, status history, and decision letters.
 8. Visibility rules (`auto`, `released`, `hidden`, `hide_university`, `release_result`, `release_letters`) strictly govern what students see and download.
@@ -379,7 +379,7 @@ The initial release is accepted when all of the following pass in staging and au
 
 # 10. Deferred policy item
 
-- **Rejected/inactive data retention:** Retention duration and archival/purging schedule for rejected or inactive student records and R2 files will be decided later before production archival is enabled.
+- **Rejected/inactive data retention:** Retention duration and archival/purging schedule for rejected or inactive student records and Storage files will be decided later before production archival is enabled.
 
 ---
 
@@ -387,5 +387,6 @@ The initial release is accepted when all of the following pass in staging and au
 
 | Version | Change |
 |---|---|
+| 2.2 | Replaced Cloudflare R2 with private Supabase Storage buckets (no international card required for free tier). Updated FR-018, FR-023, FR-030, FR-046, NFR-003, NFR-005, NFR-014, sections 6, 8, and 10, and acceptance criterion 5. |
 | 2.1 | Replaced Supabase Auth and `@supabase/ssr` with NextAuth. Supabase remains the PostgreSQL host. Changed FR-001, FR-004 to FR-006, FR-051, NFR-001, NFR-002, NFR-005, NFR-007, and sections 2.1, 6, and 8. Added Google login as an option beside email and password. Added FR-053 to FR-055, NFR-016, NFR-017, and acceptance criteria 19 to 22. |
 | 2.0 | Implementation-ready baseline. |

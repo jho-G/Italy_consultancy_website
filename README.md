@@ -7,10 +7,16 @@ Product requirements are in `student_consultancy_platform_srs_v2_0.md`.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+cp .env.example .env.local   # local DB defaults to port 54332
+npm run db:start             # starts local PostgreSQL via Docker (database only)
+npm run dev                  # http://localhost:3000
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+Health check: `http://localhost:3000/api/health` returns `200 {"status":"ok","db":"ok"}` when PostgreSQL is reachable.
+
+Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run cf:build`.
+Database: `npm run db:start`, `npm run db:stop`, `npm run db:reset`, `npm run db:test` (pgTAP).
+Cloudflare Workers: `npm run cf:preview` (local Worker preview), `npm run cf:deploy:staging` (after Part 2 cloud setup).
 
 ## Before launch
 

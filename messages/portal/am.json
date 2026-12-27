@@ -1,0 +1,22 @@
+{
+  "common": {
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "loading": "በመጫን ላይ...",
+    "empty": "እስካሁን ምንም መረጃ የለም።",
+    "error": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "portals": {
+    "admin": "የአስተዳደር ፖርታል",
+    "employee": "የሰራተኛ ፖርታል",
+    "student": "የተማሪ ፖርታል"
+  },
+  "documentStatus": {
+    "missing": "የጎደለ",
+    "processing": "በሂደት ላይ",
+    "under_review": "በግምገማ ላይ",
+    "approved": "የፀደቀ",
+    "rejected": "ውድቅ የተደረገ",
+    "not_required": "አያስፈልግም"
+  }
+}

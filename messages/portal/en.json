@@ -1,0 +1,22 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "empty": "Nothing to show yet.",
+    "error": "Something went wrong. Please try again."
+  },
+  "portals": {
+    "admin": "Admin Portal",
+    "employee": "Staff Portal",
+    "student": "Student Portal"
+  },
+  "documentStatus": {
+    "missing": "Missing",
+    "processing": "Processing",
+    "under_review": "Under review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "not_required": "Not required"
+  }
+}
