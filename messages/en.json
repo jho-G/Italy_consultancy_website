@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Study in Italy from Ethiopia | YG Italy",
+    "description": "Get help with Italian university applications, regional scholarships and study visa preparation."
+  },
+  "common": {
+    "cta": "Ask us on Telegram",
+    "skip": "Skip to content",
+    "home": "YG Italy home",
+    "placeholder": "To be confirmed"
+  },
+  "nav": {
+    "label": "Main",
+    "help": "What we do",
+    "steps": "How it works",
+    "faq": "Questions",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "hero": {
+    "title": "Study in Italy\nwith a scholarship plan\nbuilt for you",
+    "subtitle": "We help Ethiopian students apply to Italian universities and regional scholarships, from first document to embassy appointment.",
+    "proof": "students placed in Italian universities",
+    "journey": "The journey we help you with",
+    "stages": {
+      "documents": "Documents",
+      "university": "University",
+      "scholarship": "Scholarship",
+      "visa": "Study visa",
+      "arrival": "Arrival"
+    },
+    "plan": {
+      "title": "Example student plan",
+      "passport": "Passport",
+      "transcript": "Transcript",
+      "letter": "Motivation letter",
+      "scholarship": "Regional scholarship",
+      "done": "Checked",
+      "review": "In review",
+      "next": "Next step"
+    }
+  },
+  "problem": {
+    "title": "Many deadlines and documents.\nOne team to guide you.",
+    "body": "Applying to Italy means dealing with several offices, and each has its own forms and dates. We keep them in one plan, so you always know what comes next.",
+    "items": {
+      "university": {
+        "title": "University application",
+        "body": "Each university sets its own requirements and closing dates."
+      },
+      "scholarship": {
+        "title": "Regional scholarship",
+        "body": "A separate application, with its own documents and ranking."
+      },
+      "enrolment": {
+        "title": "Universitaly enrolment request",
+        "body": "Submitted online after a university accepts you."
+      },
+      "embassy": {
+        "title": "Embassy appointment",
+        "body": "Your study visa file, ready before the day you attend."
+      }
+    }
+  },
+  "benefits": {
+    "title": "What we do for you",
+    "funding": {
+      "title": "Funding first",
+      "body": "We look for regional scholarships that fit you. They can cover tuition and living costs. Grants and housing support vary by region."
+    },
+    "documents": {
+      "title": "Documents checked",
+      "body": "We review your files before you apply, so a missing page or blurry scan is caught early."
+    },
+    "english": {
+      "title": "English options",
+      "body": "No IELTS? A Medium of Instruction letter may be accepted. We check which proof each university takes."
+    },
+    "visa": {
+      "title": "Visa preparation",
+      "body": "We help you prepare your study visa file and get ready for the embassy."
+    }
+  },
+  "tagline": "Your degree in Italy\nstarts with one clear plan.\nWe stay with you until you arrive.",
+  "steps": {
+    "title": "How it works",
+    "one": {
+      "title": "Send your background",
+      "body": "Tell us on Telegram what you studied, your grades and what you want to study next."
+    },
+    "two": {
+      "title": "Prepare and apply",
+      "body": "We build your document list, check each file and work on your university and scholarship applications."
+    },
+    "three": {
+      "title": "Get ready for visa and travel",
+      "body": "After you are accepted, we help with the enrolment request, embassy appointment and arrival checklist."
+    }
+  },
+  "proof": {
+    "title": "Results we can show you",
+    "visaRate": "of our students’ visa applications approved"
+  },
+  "faq": {
+    "title": "Questions students ask us",
+    "intro": "Straight answers, including what nobody can promise you.",
+    "items": {
+      "scholarship": {
+        "question": "Is a scholarship guaranteed?",
+        "answer": "No. The regional scholarship authority decides, based on its own rules and ranking. We help you find the right scholarship and send a complete application."
+      },
+      "ielts": {
+        "question": "Do I need IELTS?",
+        "answer": "Not always. It depends on the university. Some accept TOEFL, Duolingo or a Medium of Instruction letter from your school."
+      },
+      "degrees": {
+        "question": "Which degrees do you cover?",
+        "answer": "Bachelor’s and master’s degrees at Italian universities."
+      },
+      "work": {
+        "question": "Can I work while studying?",
+        "answer": "Yes. A student residence permit allows up to 20 hours of work per week."
+      },
+      "visa": {
+        "question": "Do you guarantee a visa?",
+        "answer": "No. The embassy makes the decision. We help you prepare a complete file and get ready for your appointment."
+      },
+      "price": {
+        "question": "What does it cost?",
+        "answer": "Our service costs"
+      }
+    }
+  },
+  "final": {
+    "title": "Ready to plan your studies in Italy?",
+    "body": "Send us your question first. You can decide later.",
+    "phone": "Or call"
+  },
+  "footer": {
+    "label": "Footer",
+    "about": "Guidance for Ethiopian students who want to study in Italy.",
+    "privacy": "Privacy policy",
+    "terms": "Terms",
+    "language": "Language"
+  },
+  "legal": {
+    "back": "Back to home",
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": {
+        "site": {
+          "title": "What this website collects",
+          "body": "This website has no forms or accounts, and it does not set tracking cookies. Our hosting provider may process technical data, such as your IP address, to deliver the site and keep it secure."
+        },
+        "contact": {
+          "title": "When you contact us",
+          "body": "If you message us on Telegram or call us, we receive the details you choose to share. Telegram handles your messages under its own privacy policy."
+        },
+        "requests": {
+          "title": "Your questions",
+          "body": "To ask what information we hold about you, or to have it corrected or deleted, contact us on Telegram or by phone."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms",
+      "sections": {
+        "site": {
+          "title": "About this website",
+          "body": "This website gives general information about studying in Italy. Rules, dates and amounts can change, so confirm them with the university or authority concerned."
+        },
+        "decisions": {
+          "title": "Decisions we do not make",
+          "body": "Universities decide on admission, regional authorities decide on scholarships and the embassy decides on visas. We cannot guarantee any of these results."
+        },
+        "service": {
+          "title": "Our service",
+          "body": "Using this website or sending us a message does not create a service agreement. The scope and price are agreed with you separately."
+        }
+      }
+    }
+  },
+  "photos": {
+    "arno": "Bridge over the Arno river in Florence at sunset",
+    "florence": "Florence seen from above at sunset",
+    "duomo": "Front of Florence Cathedral under a blue sky",
+    "pisa": "The Leaning Tower of Pisa",
+    "bicycle": "Bicycle with painted wheels against an old wall in Florence",
+    "students": "Students reading and taking notes at an outdoor table",
+    "homework": "Notebook, textbook and school bag on a wooden table",
+    "window": "View from an airplane window at sunset",
+    "graduation": "Graduates in caps and gowns",
+    "coffee": "Coffee pot and cup on a sunny kitchen table",
+    "shutters": "Window with shutters and plants in Milan",
+    "balconies": "Apartment balconies in Milan"
+  }
+}
