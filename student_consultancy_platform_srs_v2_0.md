@@ -3,14 +3,15 @@
 
 | Document property | Value |
 |---|---|
-| Version | 2.0 — Implementation-ready baseline |
+| Version | 2.1 — Authentication moved from Supabase Auth to NextAuth |
 | Status | Approved for design and development |
 | Project type | Web-based student consultancy management platform |
 | Primary users | Company administrators, employees (role-based), students |
 | Initial target market | Ethiopian students applying to Italian universities and regional scholarship programs |
 | Languages (v1) | English (`en`) and Amharic (`am`) from day 1 |
 | Proposed framework | Next.js App Router (TypeScript) |
-| Database & auth | PostgreSQL & Auth through Supabase |
+| Database | PostgreSQL hosted on Supabase (database only; Supabase Auth is not used) |
+| Authentication | NextAuth (`next-auth`, stable 4.x) with Google or email and password |
 | File storage & hosting | Cloudflare R2 (private) & Cloudflare Workers (via OpenNext) |
 
 > **Scope note:** Payment tracking, payment proof verification, and bank statement handling are explicitly excluded from this platform.
@@ -86,7 +87,7 @@ Access is modeled using **data-driven Role-Based Access Control (RBAC)** stored 
 | `scholarship_officer` | Employee | Manage regional scholarship authorities, dated yearly programs, and student scholarship cases |
 | `visa_officer` | Employee | Manage Universitaly pre-enrolment, versioned final summaries, and embassy appointments |
 
-Staff accounts are created exclusively by authorized administrators; there is no public staff sign-up. Deactivating a staff account immediately revokes all permissions and bans login.
+Staff accounts are created exclusively by authorized administrators; there is no public staff sign-up. Deactivating a staff account immediately revokes all permissions, ends its sessions, and blocks login.
 
 ## 2.2 Student
 
@@ -110,13 +111,16 @@ Requirement IDs are stable for development tasks, database migrations, and accep
 
 ## 3.1 Authentication and account management
 
-- **FR-001 — Login & MFA:** Administrators, employees, and students shall authenticate securely via Supabase Auth. TOTP MFA shall be supported and enforced for `super_admin` accounts.
+- **FR-001 — Login & MFA:** Administrators, employees, and students shall authenticate through NextAuth with either Google or email and password. Application-managed TOTP MFA shall be supported and enforced for `super_admin` accounts with either login method: a session without a completed MFA check shall reach only the MFA enrolment and verification screens.
 - **FR-002 — Staff account creation:** Only authorized administrators (`employees.manage`) shall create employee accounts via invitation/password-setup links; public sign-up shall never grant staff privileges.
 - **FR-003 — RBAC assignment:** Each staff account shall be assigned one or more roles mapped to fine-grained permissions.
-- **FR-004 — Account deactivation:** Administrators shall deactivate accounts (`is_active = false` + auth ban), immediately revoking access and prompting reassignment of open students and tasks.
-- **FR-005 — Password recovery:** Users shall recover access through a secure password reset flow; authorized staff may trigger a reset email for a student.
-- **FR-006 — Session handling:** The system shall protect authenticated routes via `@supabase/ssr` cookies and handle session expiration and logout cleanly.
+- **FR-004 — Account deactivation:** Administrators shall deactivate accounts (`is_active = false` + `session_version` increment), blocking login and ending existing sessions on their next request, and prompting reassignment of open students and tasks.
+- **FR-005 — Password recovery:** Users shall recover access through an application-managed password reset flow using emailed links (FR-053); authorized staff may trigger a reset email for a student. The response shall not reveal whether an email address is registered. A completed reset shall end all of that user's existing sessions.
+- **FR-006 — Session handling:** The system shall protect authenticated routes using NextAuth encrypted JWT sessions in `HttpOnly`, `Secure`, `SameSite=Lax` cookies, and handle session expiration and logout cleanly. Because a JWT cannot be withdrawn before it expires, every protected request shall compare the token's `session_version` with the database and confirm `is_active = true`. Roles and permissions shall be read from the database, never trusted from the token.
 - **FR-007 — Server & DB authorization:** Every Server Action, Route Handler, and database query shall verify permissions on the server and in PostgreSQL; hiding UI elements is never considered authorization.
+- **FR-053 — Invitation and reset links:** Password setup and reset links shall be random, single-use, and time-limited (default: 72 hours for invitations, 1 hour for resets). Only a hash of each token shall be stored, and issuing a new link shall invalidate earlier unused links of the same type.
+- **FR-054 — Login protection:** The system shall limit repeated failed attempts per account and per IP address for login, MFA, and password reset, and shall show the same error for an unknown email, a wrong password, and a deactivated account.
+- **FR-055 — Google login:** Google login shall work only for accounts already created by authorized staff; it shall never create an account. The first Google login shall require a Google-verified email matching the account's email, and shall then link the account to Google's permanent user ID, which is used for later logins. Users without a Google account shall use email and password.
 
 ## 3.2 Student management
 
@@ -234,7 +238,7 @@ Appointment statuses: `not_scheduled`, `request_in_progress`, `obtained`, `resch
 
 ## 3.11 Audit and activity history
 
-- **FR-051 — Immutable audit log:** Database triggers (`audit_row()`) shall automatically record `INSERT`, `UPDATE` (column-level `from`/`to` diffs), and `DELETE` on sensitive tables (`students`, `student_assignments`, `user_roles`, `applications`, `application_visibility`, `document_reviews`, `pre_enrolments`, `student_summaries`, `visa_appointments`, `scholarship_cases`), plus staff file downloads and denied access attempts.
+- **FR-051 — Immutable audit log:** Database triggers (`audit_row()`) shall automatically record `INSERT`, `UPDATE` (column-level `from`/`to` diffs), and `DELETE` on sensitive tables (`students`, `student_assignments`, `user_roles`, `applications`, `application_visibility`, `document_reviews`, `pre_enrolments`, `student_summaries`, `visa_appointments`, `scholarship_cases`), plus staff file downloads, denied access attempts, and authentication events (login, failed login, logout, password change or reset, MFA change). Passwords, tokens, and MFA secrets shall never be logged.
 - **FR-052 — Protection & review:** Audit records shall be append-only and readable only by staff with `audit.view`.
 
 ---
@@ -276,11 +280,12 @@ High-level student lifecycle:
 
 # 6. Conceptual data requirements
 
-All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable RLS, and revoke default grants from `anon` and `authenticated`.
+All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable RLS, and revoke default grants from `anon` and `authenticated`. Authentication secrets are the exception: they live in a separate `app_auth` schema that staff and student database roles cannot read. Supabase's built-in `auth` schema and Data API are not used.
 
 | Domain | Entities |
 |---|---|
-| Identity & RBAC | `profiles`, `roles`, `permissions`, `role_permissions`, `user_roles` |
+| Identity & RBAC | `profiles` (with unique login `email`, `kind`, `is_active`, `session_version`), `roles`, `permissions`, `role_permissions`, `user_roles` |
+| Authentication (`app_auth` schema) | `credentials` (password hash), `google_accounts` (linked Google user ID), `mfa_factors`, `mfa_recovery_codes`, `auth_tokens` (invitation and reset), `login_attempts` |
 | Students & Staffing | `students`, `student_assignments` (with `assigned_at`/`unassigned_at`) |
 | Documents | `document_types`, `student_documents`, `document_versions`, `document_reviews`, `credential_step_templates`, `credential_steps` |
 | Universities & Applications | `academic_years`, `universities`, `courses`, `course_intakes`, `applications`, `application_visibility`, `application_status_history`, `application_files` |
@@ -291,6 +296,7 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 ### Data integrity rules
 - Store R2 object keys and metadata in PostgreSQL—never raw file bytes.
 - Store status values as canonical English keys (`under_review`), translated in the frontend via `en.json` and `am.json`.
+- `profiles.id` is the application's own user ID; no table references Supabase's `auth.users`.
 - Enforce protected column transitions via PostgreSQL `SECURITY DEFINER` functions with `SET search_path = ''` and revoked table-wide updates.
 - Keep `current` + 1 previous file version in R2; preserve all version metadata and review records permanently.
 
@@ -299,13 +305,15 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 # 7. Non-functional requirements
 
 ## 7.1 Security
-- **NFR-001:** Cookie-based server/client session management via `@supabase/ssr`.
-- **NFR-002:** Defense in depth: Next.js Server Actions/Route Handlers check permissions, and PostgreSQL RLS + `SECURITY DEFINER` RPCs enforce them at the database layer.
+- **NFR-001:** Cookie-based session management via NextAuth with the JWT session strategy, which its Credentials provider requires. The session signing secret is stored as a server/Worker secret.
+- **NFR-002:** Defense in depth: Next.js Server Actions/Route Handlers check permissions, and PostgreSQL RLS + `SECURITY DEFINER` functions enforce them at the database layer. See NFR-016 for how the database identifies the user.
 - **NFR-003:** Private Cloudflare R2 buckets only; no public bucket URLs.
 - **NFR-004:** All file downloads use **5-minute (300s) signed URLs** generated only after passing `can_read_file(bucket, path)`.
-- **NFR-005:** Service-role keys and R2 credentials exist strictly in server/Worker secrets—never in browser bundles or Git.
+- **NFR-005:** Database credentials, the NextAuth secret, the Google client secret, the MFA encryption key, and R2 credentials exist strictly in server/Worker secrets—never in browser bundles or Git.
 - **NFR-006:** Server-side file validation verifies magic bytes (`%PDF-` / JPEG / PNG), structure, and non-encryption.
-- **NFR-007:** Automated security tests (`pgTAP` + Vitest) verify cross-student isolation, zero student table access, permission denials (`42501`), and zero-leak notifications.
+- **NFR-007:** Automated security tests (`pgTAP` + Vitest) verify cross-student isolation, zero student table access, permission denials (`42501`), and zero-leak notifications. Tests shall also cover session revocation, expired and reused links, login limits, and requests with no database user set.
+- **NFR-016 — User identity in the database:** NextAuth does not provide Supabase's `auth.uid()`. After verifying the session, the server shall run user queries inside a transaction that uses `SET LOCAL ROLE` to select a restricted staff or student role and sets a transaction-local `app.user_id`. RLS policies and functions shall read the user through `current_app_user_id()` and deny access when it is missing. These roles shall not own tables or have `BYPASSRLS`, and the browser shall never connect to the database.
+- **NFR-017 — Password and MFA storage:** Passwords shall be stored only as salted Argon2id or scrypt hashes. TOTP secrets shall be encrypted at rest, a TOTP code shall not be accepted twice, and recovery codes shall be hashed and single-use.
 
 ## 7.2 Performance, Usability & Localization
 - **NFR-008:** Paginated, filtered queries with indexes on `student_id`, `status`, `assigned_officer`, and foreign keys.
@@ -327,7 +335,8 @@ All tables live in PostgreSQL (`public` schema), use `uuid` primary keys, enable
 |---|---|---|
 | Full-stack framework | Next.js App Router | Routing, Server Components, Server Actions, Route Handlers |
 | UI, styling & i18n | React, TypeScript (strict), Tailwind CSS, shadcn/ui, `next-intl` (or `i18next`) | Accessible, mobile-first bilingual (EN/AM) UI |
-| Database & Auth | Supabase (PostgreSQL, Auth, RLS, `@supabase/ssr`) | Relational data, sessions, row-level authorization |
+| Database | Supabase PostgreSQL with RLS, through a server-side pooled connection | Relational data, row-level authorization |
+| Authentication | NextAuth (`next-auth`, stable 4.x), Google and Credentials providers, JWT sessions | Login, logout, and session cookies |
 | Forms & Validation | React Hook Form + Zod | Client/server schema validation |
 | Data fetching | Next.js Server Components (+ TanStack Query where needed) | Server-first reads, client mutations/caching |
 | File storage | Cloudflare R2 (private buckets) | Private PDF, photo, and decision/summary file storage |
@@ -361,9 +370,22 @@ The initial release is accepted when all of the following pass in staging and au
 16. All portals work cleanly in both English and Amharic at 360px mobile and desktop viewports.
 17. Audit logs record all sensitive mutations and staff file downloads and cannot be modified by users.
 18. Weekly encrypted backup and restore drill succeeds on a clean staging project.
+19. Deactivating an account or resetting its password ends its existing sessions on their next request; expired, reused, and replaced invitation or reset links are rejected.
+20. A `super_admin` without completed MFA cannot reach any admin page or action, and database queries with no user set return no protected data.
+21. Login, MFA, and password hashing are verified on a Cloudflare Workers staging deployment.
+22. Google login works for an existing active account and is refused for unknown emails, unverified emails, and deactivated accounts.
 
 ---
 
 # 10. Deferred policy item
 
 - **Rejected/inactive data retention:** Retention duration and archival/purging schedule for rejected or inactive student records and R2 files will be decided later before production archival is enabled.
+
+---
+
+# 11. Change history
+
+| Version | Change |
+|---|---|
+| 2.1 | Replaced Supabase Auth and `@supabase/ssr` with NextAuth. Supabase remains the PostgreSQL host. Changed FR-001, FR-004 to FR-006, FR-051, NFR-001, NFR-002, NFR-005, NFR-007, and sections 2.1, 6, and 8. Added Google login as an option beside email and password. Added FR-053 to FR-055, NFR-016, NFR-017, and acceptance criteria 19 to 22. |
+| 2.0 | Implementation-ready baseline. |
