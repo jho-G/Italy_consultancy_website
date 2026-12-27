@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-manrope), var(--font-ethiopic), sans-serif;
+
+  --color-ink: #0b1626;
+  --color-muted: #4a5a70;
+  --color-line: #d5deea;
+  --color-mist: #eaf1fb;
+  --color-sky: #a9c9f5;
+  --color-brand: #0b4fae;
+  --color-brand-deep: #083a82;
+  --color-verde: #14804a;
+  --color-rosso: #cf2031;
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-settle);
+  --default-transition-duration: 300ms;
+}
+
+/* Named text styles. Components use these instead of loose size and weight. */
+@utility heading-1 {
+  @apply text-6xl font-semibold tracking-tight;
+}
+@utility heading-2 {
+  @apply text-5xl font-semibold tracking-tight;
+}
+@utility heading-3 {
+  @apply text-4xl font-semibold tracking-tight;
+}
+@utility heading-4 {
+  @apply text-3xl font-semibold tracking-tight;
+}
+@utility heading-5 {
+  @apply text-2xl font-semibold tracking-tight;
+}
+@utility heading-6 {
+  @apply text-xl font-semibold tracking-tight;
+}
+@utility title-1 {
+  @apply text-xl font-medium;
+}
+@utility title-2 {
+  @apply text-lg font-medium;
+}
+@utility title-3 {
+  @apply text-base font-medium;
+}
+@utility title-4 {
+  @apply text-sm font-medium;
+}
+@utility body-2 {
+  @apply text-base font-medium;
+}
+@utility body-3 {
+  @apply text-base font-normal;
+}
+@utility body-6 {
+  @apply text-sm font-normal;
+}
+@utility button-md {
+  @apply text-base font-semibold;
+}
+@utility button-sm {
+  @apply text-sm font-semibold;
+}
+@utility caption-1 {
+  @apply text-sm font-medium;
+}
+@utility caption-2 {
+  @apply text-sm font-normal;
+}
+@utility caption-4 {
+  @apply text-xs font-medium;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+    font-synthesis: none;
+  }
+  body {
+    @apply bg-white text-ink body-3 antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-300 px-4 md:px-8;
+}
+
+/* The one permitted gradient: hero heading text on the light theme. */
+@utility text-hero {
+  background: linear-gradient(to right, #000000, #666666);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal. Only set by JavaScript, so content shows without it. */
+[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(32px);
+}
+[data-reveal="shown"] {
+  transition: opacity 700ms var(--ease-settle), transform 700ms var(--ease-settle);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@utility animate-rise {
+  animation: rise 800ms var(--ease-settle) backwards;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hero photo settles into place once. */
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+@utility animate-settle {
+  animation: settle 2400ms var(--ease-settle);
+}
+
+/* Ticks in the example plan appear one after another. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@utility animate-pop {
+  animation: pop 500ms var(--ease-settle) backwards;
+}
+
+/* Cards lift and their photo moves closer on hover. */
+@utility card-lift {
+  transition: transform 500ms var(--ease-settle);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-8px);
+    }
+  }
+}
+@utility photo-zoom {
+  transition: transform 900ms var(--ease-settle);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover & {
+      transform: scale(1.06);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-settle {
+    animation: none;
+  }
+  .animate-pop {
+    animation-name: fade;
+  }
+  [data-reveal="waiting"] {
+    transform: none;
+  }
+  .animate-rise {
+    animation-name: fade;
+    animation-delay: 0ms !important;
+  }
+}
