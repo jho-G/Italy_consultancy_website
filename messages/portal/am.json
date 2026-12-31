@@ -1,22 +1,147 @@
 {
+  "title": "ፖርታል",
   "common": {
-    "save": "አስቀምጥ",
-    "cancel": "ሰርዝ",
-    "loading": "በመጫን ላይ...",
-    "empty": "እስካሁን ምንም መረጃ የለም።",
-    "error": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+    "save": "አስቀምጥ", "saving": "በማስቀመጥ ላይ...", "cancel": "ይቅር", "edit": "አስተካክል", "add": "ጨምር", "back": "ተመለስ", "loading": "በመጫን ላይ...", "empty": "እስካሁን የሚታይ ነገር የለም።",
+    "error": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።", "retry": "እንደገና ሞክር", "optional": "አማራጭ", "choose": "ይምረጡ...", "all": "ሁሉም", "search": "ስም፣ ኢሜይል፣ ስልክ ወይም ቁጥር", "filter": "አሳይ",
+    "yes": "አዎ", "no": "አይ", "actions": "ተግባራት", "pages": "ገጾች", "previous": "ቀዳሚ", "next": "ቀጣይ", "pageOf": "ገጽ {page} ከ{pages}", "studentSees": "ተማሪው ይህን ማየት ይችላል።"
   },
-  "portals": {
-    "admin": "የአስተዳደር ፖርታል",
-    "employee": "የሰራተኛ ፖርታል",
-    "student": "የተማሪ ፖርታል"
+  "portals": { "admin": "የአስተዳዳሪ ፖርታል", "employee": "የሰራተኛ ፖርታል", "student": "የተማሪ ፖርታል" },
+  "nav": {
+    "dashboard": "ዋና ገጽ", "students": "ተማሪዎች", "applications": "ማመልከቻዎች", "tasks": "ተግባሮች", "directory": "ዩኒቨርሲቲዎች", "scholarships": "ስኮላርሺፖች", "notifications": "ማሳወቂያዎች",
+    "employees": "ሰራተኞች", "roles": "የስራ ድርሻዎች", "reports": "ሪፖርቶች", "audit": "የክትትል መዝገብ", "settings": "ቅንብሮች", "documents": "ሰነዶች", "progress": "ቪዛ እና ጉዞ", "security": "የመለያ ደህንነት", "logout": "ውጣ"
   },
-  "documentStatus": {
-    "missing": "የጎደለ",
-    "processing": "በሂደት ላይ",
-    "under_review": "በግምገማ ላይ",
-    "approved": "የፀደቀ",
-    "rejected": "ውድቅ የተደረገ",
-    "not_required": "አያስፈልግም"
+  "auth": {
+    "loginTitle": "ይግቡ", "loginBody": "YG Italy የፈጠረልዎትን መለያ ይጠቀሙ።", "login": "ግባ", "google": "በGoogle ይቀጥሉ", "forgot": "የይለፍ ቃልዎን ረሱ?",
+    "forgotBody": "ኢሜይልዎን ያስገቡ። አዲስ የይለፍ ቃል ማስገቢያ ሊንክ እንልክልዎታለን።", "sendLink": "ሊንክ ላክልኝ", "backToLogin": "ወደ መግቢያ ተመለስ", "setPassword": "የይለፍ ቃልዎን ያስገቡ",
+    "passwordHint": "ቢያንስ 12 ቁምፊዎች። የማይገናኙ ጥቂት ቃላት ጥሩ ናቸው።", "linkInvalid": "ይህ ሊንክ አይሰራም", "linkInvalidBody": "ጊዜው አልፎ ወይም ጥቅም ላይ ውሎ ሊሆን ይችላል። አዲስ ይጠይቁ።",
+    "changePassword": "የይለፍ ቃል ቀይር", "emailLanguage": "የኢሜይል ቋንቋ"
+  },
+  "mfa": {
+    "title": "ባለሁለት ደረጃ መግቢያ", "enrolTitle": "ባለሁለት ደረጃ መግቢያን ያብሩ", "enrolBody": "ይህን ኮድ በማረጋገጫ መተግበሪያ ይቃኙ፣ ከዚያም የሚያሳየውን 6 አሃዝ ያስገቡ።", "qr": "ለማረጋገጫ መተግበሪያዎ የQR ኮድ",
+    "manual": "መቃኘት አልቻሉም? ይህን ቁልፍ በመተግበሪያው ያስገቡ፦", "turnOn": "ባለሁለት ደረጃ መግቢያን አብራ", "isOn": "ባለሁለት ደረጃ መግቢያ በርቷል።", "verifyTitle": "ኮድዎን ያስገቡ", "verifyBody": "የማረጋገጫ መተግበሪያዎን ከፍተው 6ቱን አሃዞች ያስገቡ። የመጠባበቂያ ኮድም መጠቀም ይችላሉ።",
+    "verify": "ቀጥል", "codesTitle": "የመጠባበቂያ ኮዶችዎን ያስቀምጡ", "codesBody": "ስልክዎ ከጠፋ እያንዳንዱ ኮድ አንድ ጊዜ ይሰራል። እንደገና አይታዩም።", "codesDone": "አስቀምጫቸዋለሁ"
+  },
+  "student": { "welcome": "ሰላም፣ {name}", "nextStep": "ቀጣይ እርምጃዎ", "goToStep": "ወደዚያ ሂድ", "latest": "የቅርብ ጊዜ መረጃዎች", "nothingYet": "እስካሁን ምንም የለም። አዲስ ነገር ሲኖር እናሳውቅዎታለን።" },
+  "nextStep": {
+    "completed": "ጉዳይዎ ተጠናቋል። እንኳን ደስ አለዎት።",
+    "fix_document": "{count, plural, one {አንድ ሰነድ አዲስ ፋይል ይፈልጋል} other {# ሰነዶች አዲስ ፋይል ይፈልጋሉ}}",
+    "upload_document": "{count, plural, one {የመጨረሻውን አስፈላጊ ሰነድ ይጫኑ} other {# አስፈላጊ ሰነዶችን ይጫኑ}}",
+    "info_requested": "ተጨማሪ መረጃ ተጠይቋል። እባክዎ ያግኙን።",
+    "working": "አሁን የሚያደርጉት ነገር የለም። በጉዳይዎ ላይ እየሰራን ነው።"
+  },
+  "modules": { "preEnrolment": "የUniversitaly የምዝገባ ጥያቄ", "appointments": "የኤምባሲ ቀጠሮ", "summary": "የመጨረሻ ማጠቃለያ", "arrival": "የመድረሻ ዝርዝር" },
+  "tabs": { "overview": "አጠቃላይ", "documents": "ሰነዶች", "applications": "ማመልከቻዎች", "scholarships": "ስኮላርሺፖች", "visa": "ቪዛ", "arrival": "መድረሻ", "tasks": "ተግባሮች" },
+  "dashboard": {
+    "active": "ንቁ ተማሪዎች", "completed": "ያጠናቀቁ ተማሪዎች", "reviews": "የሚገመገሙ ሰነዶች", "deadlines": "በ14 ቀናት ውስጥ ያሉ የመጨረሻ ቀኖች", "pending": "ምላሽ የሚጠብቁ ማመልከቻዎች", "accepted": "ተቀባይነት ያገኙ ማመልከቻዎች",
+    "rejected": "ውድቅ የሆኑ ማመልከቻዎች", "overdue": "ያለፈባቸው / ክፍት ተግባሮች", "unassigned": "{count, plural, one {አንድ ተግባር ኃላፊ የለውም።} other {# ተግባሮች ኃላፊ የላቸውም።}}", "noReviews": "የሚጠብቁ ሰነዶች የሉም።", "myTasks": "የእኔ ክፍት ተግባሮች",
+    "health": "የሲስተም ሁኔታ", "storage": "{files} ፋይሎች {megabytes} ሜባ ይይዛሉ።"
+  },
+  "students": {
+    "new": "አዲስ ተማሪ", "newBody": "ተማሪው የይለፍ ቃል ማስገቢያ ሊንክ በኢሜይል ይደርሰዋል።", "create": "ተማሪ ፍጠር", "counselorHint": "እያንዳንዱ ተማሪ ኃላፊ ሰራተኛ ያስፈልገዋል።", "empty": "ምንም ተማሪ አልተገኘም።", "sections": "የተማሪ ክፍሎች",
+    "profile": "መገለጫ", "team": "ኃላፊ ሰራተኞች", "noTeam": "ማንም አልተመደበም።", "assign": "ሰራተኛ መድብ", "replace": "ተካ", "remove": "አስወግድ", "removeConfirm": "ይህን ሰራተኛ ከተማሪው ላይ ያስወግዱ?",
+    "complete": "ጉዳዩን አጠናቅ", "completeConfirm": "ይህ ጉዳይ ተጠናቋል? ተማሪው ከዚህ በኋላ ሰነድ መጫን አይችልም።", "reopen": "ጉዳዩን እንደገና ክፈት", "reopenConfirm": "ይህን ጉዳይ እንደገና ይክፈቱ?"
+  },
+  "employees": {
+    "new": "አዲስ ሰራተኛ", "newBody": "ሰራተኛው የይለፍ ቃል ማስገቢያ ሊንክ በኢሜይል ይደርሰዋል።", "create": "ሰራተኛ ፍጠር", "account": "መለያ", "emailHint": "ኢሜይሉን መቀየር ሰውየውን ያስወጣል፤ አዲስ ሊንክም ይልካል።",
+    "sendInvite": "የማዋቀሪያ ሊንክ ላክ", "sendReset": "የመቀየሪያ ሊንክ ላክ", "sendConfirm": "አዲስ ሊንክ ይላክ? የቀድሞዎቹ ሊንኮች መስራት ያቆማሉ።", "resetMfa": "ባለሁለት ደረጃ መግቢያን ዳግም አስጀምር", "resetMfaConfirm": "ባለሁለት ደረጃ መግቢያ ዳግም ይጀመር? ሰውየው ይወጣል፤ እንደገናም ማዋቀር አለበት።",
+    "deactivate": "መለያውን አቦዝን", "deactivateConfirm": "ይህ መለያ ይቦዝን? ሰውየው ወዲያውኑ ይወጣል።", "activate": "መለያውን አንቃ", "activateConfirm": "ይህ ሰው እንደገና እንዲገባ ይፈቀድ?",
+    "rolesConfirm": "ይህ ሰው ማድረግ የሚችለው ይቀየር?", "students": "የተመደቡ ተማሪዎች", "noStudents": "የተመደበ ተማሪ የለም።", "reassign": "ይህ ሰው አሁንም {students} የተመደቡ ተማሪዎች እና {tasks} ክፍት ተግባሮች አሉት። እባክዎ ለሌላ ሰው ይመድቧቸው።"
+  },
+  "roles": {
+    "intro": "እያንዳንዱ የስራ ድርሻ ምን ማድረግ እንደሚችል ይምረጡ። ዋና አስተዳዳሪ ሁልጊዜ ሁሉም ፈቃድ አለው።", "permissions": "ፈቃዶች", "confirm": "ይህ የስራ ድርሻ ላላቸው ሁሉ ይቀየር?",
+    "super_admin": "ዋና አስተዳዳሪ", "director": "ዳይሬክተር", "ops_manager": "የስራ ሂደት ኃላፊ", "counselor": "አማካሪ", "admission_officer": "የቅበላ ኃላፊ", "document_officer": "የሰነድ ኃላፊ", "scholarship_officer": "የስኮላርሺፕ ኃላፊ", "visa_officer": "የቪዛ ኃላፊ"
+  },
+  "permissions": {
+    "employees_manage": "የሰራተኛ መለያዎችን ማስተዳደር", "roles_manage": "የስራ ድርሻዎችን ማስተዳደር", "settings_manage": "ቅንብሮችን ማስተዳደር", "students_create": "ተማሪ መመዝገብ", "students_view_all": "ሁሉንም ተማሪዎች ማየት", "students_view_assigned": "የተመደቡ ተማሪዎችን ማየት",
+    "students_update": "የተማሪ መረጃ ማስተካከል", "students_assign": "ሰራተኛ መመደብ", "students_complete": "ጉዳይ ማጠናቀቅ", "checklist_manage": "የሰነድ ዝርዝር ማስተዳደር", "documents_review": "ሰነድ መገምገም", "documents_upload_for_student": "ለተማሪ ሰነድ መጫን",
+    "recognition_manage": "የእውቅና ደረጃዎችን ማስተዳደር", "universities_manage": "ዩኒቨርሲቲዎችን ማስተዳደር", "applications_manage": "ማመልከቻዎችን ማስተዳደር", "applications_visibility": "ተማሪ የሚያየውን መወሰን", "scholarships_manage": "ስኮላርሺፖችን ማስተዳደር",
+    "preenrolment_manage": "የምዝገባ ጥያቄዎችን ማስተዳደር", "appointments_manage": "የኤምባሲ ቀጠሮዎችን ማስተዳደር", "summaries_manage": "የመጨረሻ ማጠቃለያዎችን ማስተዳደር", "summaries_release": "የመጨረሻ ማጠቃለያ ለተማሪ መልቀቅ",
+    "arrival_checklist_manage": "የመድረሻ ዝርዝር ማስተዳደር", "tasks_manage": "ተግባሮችን ማስተዳደር", "reports_view": "ሪፖርት ማየት", "exports_run": "መረጃ ማውጣት", "audit_view": "የክትትል መዝገብ ማየት"
+  },
+  "responsibilities": { "counselor": "አማካሪ", "document": "ሰነዶች", "admission": "ቅበላ", "scholarship": "ስኮላርሺፕ", "visa": "ቪዛ" },
+  "degrees": { "bachelor": "የመጀመሪያ ዲግሪ", "master": "ሁለተኛ ዲግሪ" },
+  "formats": { "pdf": "PDF", "image": "ፎቶ (JPG ወይም PNG)" },
+  "documents": {
+    "intro": "እያንዳንዱን ሰነድ ይጫኑ። አይተን ችግር ካለ እናሳውቅዎታለን።", "required": "አስፈላጊ", "pdfRule": "PDF፣ እስከ 3 ሜባ", "imageRule": "JPG ወይም PNG፣ እስከ 2 ሜባ", "upload": "ጫን", "uploadFor": "ለተማሪው ጫን", "open": "ፋይሉን ክፈት",
+    "version": "ቅጂ {number}", "purged": "ፋይሉ ተወግዷል፣ በመጠባበቂያ ላይ አለ", "byStaff": "በሰራተኛ የተጫነ", "approve": "አጽድቅ", "approveConfirm": "ይህ ሰነድ ይጽደቅ?", "reject": "አትቀበል", "noteHint": "ተማሪው ይህን ማየት ይችላል። ምን መስተካከል እንዳለበት ይጻፉ።",
+    "notNeeded": "አያስፈልግም በል", "needed": "እንደገና ያስፈልጋል በል", "recognition": "የእውቅና ደረጃዎች", "startRecognition": "የእውቅና ደረጃዎችን ጀምር", "addItem": "ሰነድ ጨምር"
+  },
+  "documentTypes": {
+    "passport_or_national_id": "ፓስፖርት ወይም ብሔራዊ መታወቂያ", "high_school_transcript": "የሁለተኛ ደረጃ ትራንስክሪፕት", "university_entrance_score": "የዩኒቨርሲቲ መግቢያ ውጤት", "english_proficiency": "የእንግሊዝኛ ችሎታ ማስረጃ", "photo": "ፎቶ",
+    "extracurricular_certificates": "የተጨማሪ እንቅስቃሴ ሰርተፊኬቶች", "recommendation_letters": "ቢያንስ ሁለት የድጋፍ ደብዳቤዎች", "cv": "የታደሰ ሲቪ", "motivation_letter": "የፍላጎት መግለጫ ደብዳቤ", "study_plan": "የጥናት እቅድ ወይም ድርሰት",
+    "bachelor_transcript": "የመጀመሪያ ዲግሪ ትራንስክሪፕት", "temporary_bachelor_degree": "ጊዜያዊ የመጀመሪያ ዲግሪ"
+  },
+  "reasons": {
+    "blurry": "ፋይሉ ደብዛዛ ነው።", "page_missing": "ገጽ ጎድሏል።", "cut_off": "የገጹ ክፍል ተቆርጧል።", "wrong_document": "ይህ ሌላ ሰነድ ነው።", "expired": "የሰነዱ ጊዜ አልፏል።", "not_readable": "ፋይሉ ሊነበብ አይችልም።", "other": "ሌላ ችግር።"
+  },
+  "steps": { "issuer_verification": "የሰጪው ተቋም ማረጋገጫ", "translation": "ትርጉም", "legalization": "ሕጋዊ ማረጋገጫ", "comparability_statement": "የአቻነት መግለጫ", "university_acceptance": "የዩኒቨርሲቲ ተቀባይነት" },
+  "applications": {
+    "intro": "ለመጨመር የተማሪውን ገጽ ይክፈቱ።", "new": "አዲስ ማመልከቻ", "empty": "እስካሁን ማመልከቻ የለም።", "noIntakes": "መጀመሪያ በዩኒቨርሲቲዎች ስር ለዚህ ዲግሪ የቅበላ ጊዜ ይጨምሩ።", "inPreparation": "{count, plural, one {አንድ ማመልከቻ በዝግጅት ላይ ነው።} other {# ማመልከቻዎች በዝግጅት ላይ ናቸው።}}",
+    "universityHidden": "ዩኒቨርሲቲው ገና አይታይም", "courseHidden": "ገና አይታይም", "details": "ዝርዝር", "visibility": "ተማሪው የሚያየው", "visibilityConfirm": "ተማሪው የሚያየው ይቀየር? ማሳወቂያ ሊደርሰው ይችላል።",
+    "lettersHint": "የተቀባይነት እና የውድቅ ደብዳቤዎች ውጤቱም መለቀቅ አለበት።", "letters": "ደብዳቤዎች", "noLetters": "እስካሁን ደብዳቤ የለም።", "addLetter": "ደብዳቤ ጨምር", "history": "የሁኔታ ታሪክ"
+  },
+  "visibility": { "auto": "በራሱ፦ ከተላከ በኋላ ይታያል", "released": "ሁልጊዜ ይታያል", "hidden": "በጭራሽ አይታይም" },
+  "letters": { "acceptance_letter": "የተቀባይነት ደብዳቤ", "rejection_letter": "የውድቅ ደብዳቤ", "eligibility_letter": "የብቁነት ደብዳቤ", "other": "ሌላ ደብዳቤ" },
+  "directory": { "intro": "የድሮውን ከመቀየር አዲስ የትምህርት ዘመን ይጨምሩ።", "years": "የትምህርት ዘመኖች", "addYear": "የትምህርት ዘመን ጨምር", "universities": "ዩኒቨርሲቲዎች", "addUniversity": "ዩኒቨርሲቲ ጨምር", "courses": "ኮርሶች", "addCourse": "ኮርስ ጨምር", "intakes": "የቅበላ ጊዜዎች እና የመጨረሻ ቀኖች", "addIntake": "የቅበላ ጊዜ ጨምር" },
+  "scholarships": { "intro": "የክልል ባለስልጣናት እና ዓመታዊ ፕሮግራሞቻቸው።", "authorities": "ባለስልጣናት", "addAuthority": "ባለስልጣን ጨምር", "programs": "ዓመታዊ ፕሮግራሞች", "addProgram": "ፕሮግራም ጨምር", "documentsHint": "በአንድ መስመር አንድ ሰነድ።", "noCases": "እስካሁን የስኮላርሺፕ ጉዳይ የለም።", "newCase": "አዲስ የስኮላርሺፕ ጉዳይ", "noPrograms": "መጀመሪያ በስኮላርሺፖች ስር ፕሮግራም ይጨምሩ።" },
+  "visa": {
+    "noPreEnrolment": "ዩኒቨርሲቲ ተማሪውን ሲቀበል ሊጀመር ይችላል።", "startPreEnrolment": "ለ{university} የምዝገባ ጥያቄ ጀምር", "needsValidation": "ቀጠሮ ሊረጋገጥ የሚችለው የምዝገባ ጥያቄው ከጸደቀ በኋላ ብቻ ነው።", "newAppointment": "አዲስ ቀጠሮ",
+    "confirmation": "የቀጠሮ ማረጋገጫ", "timeHint": "በአዲስ አበባ ሰዓት።", "noSummary": "እስካሁን ማጠቃለያ የለም።", "newSummary": "ማጠቃለያ ጫን", "markReady": "ዝግጁ ነው በል", "release": "ለተማሪው ልቀቅ", "releaseConfirm": "ይህ ማጠቃለያ ይለቀቅ? ተማሪው ወዲያውኑ ሊከፍተው ይችላል።", "withdraw": "መልሰህ ደብቅ", "withdrawConfirm": "ይህ ማጠቃለያ ከተማሪው እንደገና ይደበቅ?"
+  },
+  "arrival": { "empty": "እስካሁን ምንም የለም።", "addStandard": "መደበኛ ዝርዝሮችን ጨምር", "add": "ዝርዝር ጨምር" },
+  "arrivalItems": { "university_enrolment": "የመጨረሻ የዩኒቨርሲቲ ምዝገባ", "tax_code": "የግብር መለያ (codice fiscale)", "residence_permit": "የመኖሪያ ፈቃድ ማመልከቻ", "housing": "መኖሪያ ቤት", "health_insurance": "የጤና መድን" },
+  "tasks": { "empty": "ምንም ተግባር የለም።", "new": "አዲስ ተግባር", "show": "አሳይ", "mine": "የእኔን ብቻ", "closed_too": "የተዘጉትንም" },
+  "taskTypes": { "review_document": "ሰነድ ገምግም", "application_deadline_soon": "የማመልከቻ የመጨረሻ ቀን ቀርቧል", "scholarship_deadline_soon": "የስኮላርሺፕ የመጨረሻ ቀን ቀርቧል", "overdue_document_review": "የሰነድ ግምገማ ዘግይቷል", "appointment_reminder": "የኤምባሲ ቀጠሮ ቀርቧል" },
+  "notifications": { "empty": "ምንም ማሳወቂያ የለም።", "event": "መረጃ", "new": "አዲስ", "markRead": "ሁሉንም እንደተነበበ ምልክት አድርግ" },
+  "events": {
+    "document_approved": "ሰነድ ጸድቋል", "document_rejected": "ሰነድ አዲስ ፋይል ይፈልጋል", "application_updated": "ማመልከቻ ተሻሽሏል", "letter_released": "ደብዳቤ ለመክፈት ዝግጁ ነው", "scholarship_updated": "ስኮላርሺፕ ተሻሽሏል",
+    "pre_enrolment_updated": "የምዝገባ ጥያቄዎ ተሻሽሏል", "appointment_updated": "የኤምባሲ ቀጠሮዎ ተሻሽሏል", "appointment_reminder": "የኤምባሲ ቀጠሮዎ ቀርቧል", "summary_released": "የመጨረሻ ማጠቃለያዎ ዝግጁ ነው", "arrival_updated": "የመድረሻ ዝርዝርዎ ተሻሽሏል",
+    "student_assigned": "ተማሪ ተመድቦልዎታል", "task_assigned": "ተግባር ተመድቦልዎታል"
+  },
+  "reports": { "export": "{name} አውጣ", "count": "ብዛት", "workload": "የስራ ጫና", "students": "ተማሪዎች", "documents": "ሰነዶች", "applications": "ማመልከቻዎች", "scholarships": "ስኮላርሺፖች", "preEnrolment": "የምዝገባ ጥያቄዎች", "appointments": "የኤምባሲ ቀጠሮዎች", "tasks": "ተግባሮች" },
+  "audit": { "intro": "የለውጦች፣ የመግቢያዎች እና የፋይል ማውረዶች ቋሚ መዝገብ።", "action": "ተግባር", "record": "የመዝገብ ዓይነት", "actor": "ሰው", "details": "ዝርዝር" },
+  "backups": { "title": "መጠባበቂያዎች", "none": "እስካሁን የተመዘገበ መጠባበቂያ የለም።", "record": "መጠባበቂያ መዝግብ", "database": "ዳታቤዝ", "storage": "ፋይሎች", "full": "ዳታቤዝ እና ፋይሎች", "restore_drill": "የመመለስ ሙከራ" },
+  "settings": {
+    "storage": "የፋይል ማከማቻ", "purgeBody": "{count, plural, =0 {ሊወገዱ የሚችሉ የድሮ ፋይሎች የሉም። አዲስ መጠባበቂያ እስኪመዘገብ ፋይሎች ይቆያሉ።} one {አንድ የድሮ ፋይል በመጠባበቂያ ላይ ስላለ ሊወገድ ይችላል።} other {# የድሮ ፋይሎች በመጠባበቂያ ላይ ስላሉ ሊወገዱ ይችላሉ።}}",
+    "purge": "የድሮ ቅጂዎችን አስወግድ", "purgeConfirm": "{count, plural, one {አንድ የድሮ ፋይል ለዘለቄታው ይወገድ?} other {# የድሮ ፋይሎች ለዘለቄታው ይወገዱ?}} የአሁኑ እና የቀድሞው ቅጂ ይቆያሉ።", "jobs": "ዕለታዊ ስራዎች", "jobsBody": "የመጨረሻ ቀን ተግባሮችን እና ማስታወሻዎችን ይፈጥራል፣ የሚጠብቁ ኢሜይሎችን ይልካል፣ ያልተጠቀሙባቸውን ፋይሎች ያስወግዳል።", "runJobs": "አሁን አስኪድ"
+  },
+  "status": {
+    "active": "ንቁ", "completed": "ተጠናቋል", "deactivated": "ቦዝኗል", "missing": "ጎድሏል", "processing": "በሂደት ላይ", "under_review": "በግምገማ ላይ", "approved": "ጸድቋል", "rejected": "ውድቅ ሆኗል", "not_required": "አያስፈልግም",
+    "pending": "በመጠባበቅ ላይ", "in_progress": "በሂደት ላይ", "done": "ተከናውኗል", "blocked": "ታግዷል", "not_needed": "አያስፈልግም", "planned": "ታቅዷል", "researching": "በጥናት ላይ", "preparing": "በዝግጅት ላይ", "waiting_for_documents": "ሰነድ በመጠበቅ ላይ",
+    "ready_to_submit": "ለመላክ ዝግጁ", "submitted": "ተልኳል", "additional_information_requested": "ተጨማሪ መረጃ ተጠይቋል", "accepted": "ተቀባይነት አግኝቷል", "withdrawn": "ተነስቷል", "closed": "ተዘግቷል", "not_started": "አልተጀመረም", "checking_requirements": "መስፈርት በማጣራት ላይ",
+    "provisional_ranking": "ጊዜያዊ ደረጃ", "eligible": "ብቁ", "ineligible": "ብቁ አይደለም", "appeal_submitted": "ይግባኝ ቀርቧል", "final_result": "የመጨረሻ ውጤት", "further_action_required": "እርምጃ ያስፈልጋል", "under_university_review": "በዩኒቨርሲቲ ግምገማ ላይ",
+    "validated": "ተረጋግጧል", "not_scheduled": "ቀጠሮ አልተያዘም", "request_in_progress": "ጥያቄው በሂደት ላይ", "obtained": "ተረጋግጧል", "rescheduled": "ተቀይሯል", "attended": "ተገኝተዋል", "cancelled": "ተሰርዟል", "draft": "ረቂቅ", "ready": "ዝግጁ", "released": "ተለቋል",
+    "open": "ክፍት", "low": "ዝቅተኛ", "normal": "መደበኛ", "high": "ከፍተኛ", "urgent": "አስቸኳይ", "started": "ተጀምሯል", "succeeded": "ተሳክቷል", "failed": "አልተሳካም"
+  },
+  "fields": {
+    "email": "ኢሜይል", "password": "የይለፍ ቃል", "newPassword": "አዲስ የይለፍ ቃል", "repeatPassword": "አዲሱን የይለፍ ቃል ይድገሙ", "currentPassword": "የአሁኑ የይለፍ ቃል", "code": "ኮድ", "full_name": "ሙሉ ስም", "phone": "ስልክ", "preferred_language": "ተመራጭ ቋንቋ", "roles": "የስራ ድርሻዎች",
+    "degree_level": "ዲግሪ", "counselor": "አማካሪ", "field_of_study": "የትምህርት ዘርፍ", "intake": "የቅበላ ጊዜ", "notes": "የውስጥ ማስታወሻ", "case_status": "የጉዳይ ሁኔታ", "student_number": "የተማሪ ቁጥር", "student": "ተማሪ", "completed_at": "የተጠናቀቀበት", "status": "ሁኔታ", "date": "ቀን",
+    "staff_id": "ሰራተኛ", "responsibility": "ኃላፊነት", "assigned_at": "የተመደበበት", "unassigned_at": "ያበቃበት", "file": "ፋይል", "document": "ሰነድ", "uploaded_at": "የተጫነበት", "reason_key": "ምክንያት", "note": "ማስታወሻ", "step": "ደረጃ", "reference": "ማጣቀሻ", "completed_on": "የተጠናቀቀበት ቀን",
+    "custom_label": "የሰነድ ስም", "allowed_format": "የፋይል ዓይነት", "is_required": "አስፈላጊ", "university": "ዩኒቨርሲቲ", "course": "ኮርስ", "year": "የትምህርት ዘመን", "deadline": "የመጨረሻ ቀን", "assigned_officer": "ኃላፊ ሰራተኛ", "course_intake_id": "ኮርስ እና የቅበላ ጊዜ",
+    "internal_ref": "የውስጥ ማጣቀሻ", "external_ref": "የዩኒቨርሲቲ ወይም ባለስልጣን ማጣቀሻ", "submitted_on": "የተላከበት ቀን", "eligibility_letter_on": "የብቁነት ደብዳቤ የደረሰበት ቀን", "decision_on": "የውሳኔ ቀን", "file_kind": "የደብዳቤ ዓይነት", "changed_by": "የቀየረው",
+    "visibility_mode": "ታይነት", "hide_university": "ዩኒቨርሲቲውን ደብቅ", "hide_course": "ኮርሱን ደብቅ", "hide_reference": "ማጣቀሻውን ደብቅ", "release_result": "ውጤቱን ልቀቅ", "release_letters": "ደብዳቤዎችን ልቀቅ", "visible": "ለተማሪው የሚታይ", "released": "ለተማሪው የተለቀቀ",
+    "label": "ስም", "starts_on": "የሚጀምርበት", "ends_on": "የሚያበቃበት", "is_active": "የአሁኑ ዘመን", "rules_notes": "የሚኒስቴር ደንቦች", "rules_source_url": "የደንቦቹ ሊንክ", "name": "ስም", "city": "ከተማ", "region": "ክልል", "website_url": "ድረ-ገጽ", "university_id": "ዩኒቨርሲቲ", "language": "ቋንቋ",
+    "course_id": "ኮርስ", "academic_year_id": "የትምህርት ዘመን", "opens_on": "የሚከፈትበት", "pre_evaluation_deadline": "የቅድመ ግምገማ የመጨረሻ ቀን", "preenrolment_deadline": "የምዝገባ ጥያቄ የመጨረሻ ቀን", "source_url": "የምንጭ ሊንክ", "verified_on": "የተረጋገጠበት ቀን", "authority": "ባለስልጣን", "authority_id": "ባለስልጣን",
+    "program": "ፕሮግራም", "program_id": "ፕሮግራም", "ranking_date": "የደረጃ ቀን", "appeal_deadline": "የይግባኝ የመጨረሻ ቀን", "requirements": "መስፈርቶች", "required_documents": "አስፈላጊ ሰነዶች", "ranking_position": "ደረጃ", "appeal_notes": "የይግባኝ ማስታወሻ", "result_notes": "ውጤት",
+    "universitaly_ref": "የUniversitaly ማጣቀሻ", "validated_on": "የተረጋገጠበት ቀን", "additional_request": "የተጠየቀ መረጃ", "student_note": "ለተማሪው ማስታወሻ", "appointment_at": "ቀን እና ሰዓት", "embassy": "ኤምባሲ", "location": "ቦታ", "instructions": "መመሪያ",
+    "title": "ርዕስ", "due_on": "መጠናቀቅ ያለበት", "owner_id": "ኃላፊ", "completion_notes": "የማጠናቀቂያ ማስታወሻ", "task": "ተግባር", "assigned_to": "የተመደበለት", "priority": "ቅድሚያ", "description": "መግለጫ", "backup_type": "ዓይነት"
+  },
+  "messages": {
+    "saved": "ተቀምጧል።", "signing_in": "በመግባት ላይ...", "reset_sent": "ይህ ኢሜይል መለያ ካለው ሊንክ እየተላከ ነው።", "password_set": "የይለፍ ቃልዎ ተቀምጧል። እባክዎ ይግቡ።", "mfa_on": "ባለሁለት ደረጃ መግቢያ በርቷል።", "link_sent": "ተቀምጧል። ሊንኩ ተልኳል።",
+    "account_active": "መለያው ንቁ ነው።", "account_inactive": "መለያው ቦዝኗል።", "uploaded": "ተጭኗል።", "jobs_done": "ተከናውኗል።"
+  },
+  "errors": {
+    "unexpected": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።", "signed_out": "ከመለያዎ ወጥተዋል። እባክዎ እንደገና ይግቡ።", "forbidden": "ለዚህ ፈቃድ የለዎትም።", "check_fields": "እባክዎ ምልክት የተደረገባቸውን ቦታዎች ያስተካክሉ።", "required": "ይህ ያስፈልጋል።", "invalid": "እባክዎ ይህን ያረጋግጡ።",
+    "too_long": "ይህ በጣም ረጅም ነው።", "too_short": "ቢያንስ 12 ቁምፊዎችን ይጠቀሙ።", "no_match": "የይለፍ ቃሎቹ አይመሳሰሉም።", "login_failed": "መግባት አልተቻለም። ኢሜይልዎን እና የይለፍ ቃልዎን ያረጋግጡ፣ ወይም ከ15 ደቂቃ በኋላ ይሞክሩ።", "link_invalid": "ይህ ሊንክ አይሰራም። አዲስ ይጠይቁ።",
+    "wrong_password": "የአሁኑ የይለፍ ቃል ትክክል አይደለም።", "wrong_code": "ኮዱ አልሰራም። አዲስ ኮድ ጠብቀው ይሞክሩ።", "duplicate": "ይህ አስቀድሞ አለ።", "rule": "ይህ ለውጥ አይፈቀድም።", "email_failed": "ተቀምጧል፣ ግን ኢሜይሉ አልተላከም። ሊንኩን እንደገና ይላኩ።",
+    "not_yourself": "ይህን በራስዎ መለያ ላይ መቀየር አይችሉም።", "needs_accepted": "መጀመሪያ ማመልከቻው ተቀባይነት ማግኘት አለበት።", "needs_validated": "መጀመሪያ የምዝገባ ጥያቄው መረጋገጥ አለበት።", "has_pre_enrolment": "ይህ ማመልከቻ ንቁ የምዝገባ ጥያቄ አለው። መጀመሪያ እሱን ይዝጉ።",
+    "has_appointment": "የኤምባሲ ቀጠሮ በዚህ ላይ ይመሰረታል። መጀመሪያ እሱን ይሰርዙ።", "needs_assignee": "ንቁ ተማሪ ቢያንስ አንድ ሰራተኛ ያስፈልገዋል። መጀመሪያ ሌላ ሰው ይመድቡ።", "document_locked": "ይህ ሰነድ አሁን ሊተካ አይችልም።", "review_outdated": "አዲስ ፋይል ተጭኗል። ገጹን እንደገና ይክፈቱ።",
+    "case_not_active": "ይህ ጉዳይ ንቁ አይደለም።", "nothing_to_do": "የሚወገድ ነገር የለም።", "file_missing": "ፋይል ይምረጡ።", "file_too_large": "ፋይሉ በጣም ትልቅ ነው።", "file_wrong_type": "ይህ የፋይል ዓይነት ተቀባይነት የለውም።", "file_corrupt": "ፋይሉ ተበላሽቷል። እንደገና አስቀምጠው ይሞክሩ።",
+    "file_encrypted": "PDFው በይለፍ ቃል ተቆልፏል። አስወግደው ይሞክሩ።"
+  },
+  "emails": {
+    "greeting": "ሰላም፣", "invite": { "subject": "የYG Italy መለያዎን ያዘጋጁ", "body": "መለያ ተፈጥሮልዎታል። የይለፍ ቃልዎን ለማስገባት ይህን ሊንክ በ72 ሰዓታት ውስጥ ይጠቀሙ።", "button": "የይለፍ ቃል አስገባ" },
+    "password_reset": { "subject": "የYG Italy የይለፍ ቃልዎን ይቀይሩ", "body": "አዲስ የይለፍ ቃል ለማስገባት ይህን ሊንክ በ1 ሰዓት ውስጥ ይጠቀሙ። እርስዎ ካልጠየቁ ይህን ኢሜይል ይተዉት።", "button": "አዲስ የይለፍ ቃል አስገባ" },
+    "update": { "subject": "ከYG Italy አዲስ መረጃ አለዎት", "body": "በጉዳይዎ ላይ አዲስ መረጃ አለ። ለማየት ይግቡ።", "button": "መረጃውን ይመልከቱ" }
   }
 }

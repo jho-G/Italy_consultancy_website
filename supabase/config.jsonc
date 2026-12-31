@@ -131,7 +131,14 @@
   },
 
   "storage": {
-    "enabled": false,
+    "enabled": true,
+    "buckets": {
+      "yg-italy-docs": {
+        "public": false,
+        "file_size_limit": "3MiB",
+        "allowed_mime_types": ["application/pdf", "image/jpeg", "image/png"]
+      }
+    },
     // The maximum file size allowed (e.g. "5MB", "500KB").
     "file_size_limit": "50MiB",
 

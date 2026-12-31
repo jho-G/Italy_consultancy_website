@@ -44,7 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {t("skip")}
         </a>
         {/* Only the header needs copy in the browser, so only its text is sent. */}
-        <NextIntlClientProvider messages={{ nav, common }}>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={{ nav, common }}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

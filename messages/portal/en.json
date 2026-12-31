@@ -1,22 +1,147 @@
 {
+  "title": "Portal",
   "common": {
-    "save": "Save",
-    "cancel": "Cancel",
-    "loading": "Loading...",
-    "empty": "Nothing to show yet.",
-    "error": "Something went wrong. Please try again."
+    "save": "Save", "saving": "Saving...", "cancel": "Cancel", "edit": "Edit", "add": "Add", "back": "Back", "loading": "Loading...", "empty": "Nothing to show yet.",
+    "error": "Something went wrong. Please try again.", "retry": "Try again", "optional": "optional", "choose": "Choose...", "all": "All", "search": "Name, email, phone or number", "filter": "Show",
+    "yes": "Yes", "no": "No", "actions": "Actions", "pages": "Pages", "previous": "Previous", "next": "Next", "pageOf": "Page {page} of {pages}", "studentSees": "The student can see this."
   },
-  "portals": {
-    "admin": "Admin Portal",
-    "employee": "Staff Portal",
-    "student": "Student Portal"
+  "portals": { "admin": "Admin Portal", "employee": "Staff Portal", "student": "Student Portal" },
+  "nav": {
+    "dashboard": "Dashboard", "students": "Students", "applications": "Applications", "tasks": "Tasks", "directory": "Universities", "scholarships": "Scholarships", "notifications": "Notifications",
+    "employees": "Employees", "roles": "Roles", "reports": "Reports", "audit": "Audit log", "settings": "Settings", "documents": "Documents", "progress": "Visa and arrival", "security": "Account security", "logout": "Log out"
   },
-  "documentStatus": {
-    "missing": "Missing",
-    "processing": "Processing",
-    "under_review": "Under review",
-    "approved": "Approved",
-    "rejected": "Rejected",
-    "not_required": "Not required"
+  "auth": {
+    "loginTitle": "Log in", "loginBody": "Use the account YG Italy created for you.", "login": "Log in", "google": "Continue with Google", "forgot": "Forgot your password?",
+    "forgotBody": "Enter your email and we will send you a link to set a new password.", "sendLink": "Send me a link", "backToLogin": "Back to log in", "setPassword": "Set your password",
+    "passwordHint": "At least 12 characters. A few unrelated words work well.", "linkInvalid": "This link no longer works", "linkInvalidBody": "It may have expired or already been used. Ask for a new one.",
+    "changePassword": "Change password", "emailLanguage": "Language for emails"
+  },
+  "mfa": {
+    "title": "Two-step login", "enrolTitle": "Turn on two-step login", "enrolBody": "Scan this code with an authenticator app, then enter the 6 digits it shows.", "qr": "QR code for your authenticator app",
+    "manual": "Cannot scan? Enter this key in the app:", "turnOn": "Turn on two-step login", "isOn": "Two-step login is on.", "verifyTitle": "Enter your code", "verifyBody": "Open your authenticator app and enter the 6 digits. You can also use a recovery code.",
+    "verify": "Continue", "codesTitle": "Save your recovery codes", "codesBody": "Each code works once if you lose your phone. They will not be shown again.", "codesDone": "I saved them"
+  },
+  "student": { "welcome": "Hello, {name}", "nextStep": "Your next step", "goToStep": "Go there", "latest": "Latest updates", "nothingYet": "Nothing here yet. We will notify you when there is an update." },
+  "nextStep": {
+    "completed": "Your case is complete. Well done.",
+    "fix_document": "{count, plural, one {One document needs a new file} other {# documents need a new file}}",
+    "upload_document": "{count, plural, one {Upload your last required document} other {Upload # required documents}}",
+    "info_requested": "More information was requested. Please contact us.",
+    "working": "Nothing to do now. We are working on your case."
+  },
+  "modules": { "preEnrolment": "Universitaly enrolment request", "appointments": "Embassy appointment", "summary": "Final summary", "arrival": "Arrival checklist" },
+  "tabs": { "overview": "Overview", "documents": "Documents", "applications": "Applications", "scholarships": "Scholarships", "visa": "Visa", "arrival": "Arrival", "tasks": "Tasks" },
+  "dashboard": {
+    "active": "Active students", "completed": "Completed students", "reviews": "Documents to review", "deadlines": "Deadlines in 14 days", "pending": "Applications waiting for an answer", "accepted": "Accepted applications",
+    "rejected": "Rejected applications", "overdue": "Overdue / open tasks", "unassigned": "{count, plural, one {One task has no owner.} other {# tasks have no owner.}}", "noReviews": "No documents are waiting.", "myTasks": "My open tasks",
+    "health": "System health", "storage": "{files} files use {megabytes} MB."
+  },
+  "students": {
+    "new": "New student", "newBody": "The student gets an email with a link to set a password.", "create": "Create student", "counselorHint": "Every student needs a responsible employee.", "empty": "No students found.", "sections": "Student sections",
+    "profile": "Profile", "team": "Responsible employees", "noTeam": "Nobody is assigned.", "assign": "Assign employee", "replace": "Replace", "remove": "Remove", "removeConfirm": "Remove this employee from the student?",
+    "complete": "Mark case completed", "completeConfirm": "Mark this case as completed? The student can no longer upload documents.", "reopen": "Reopen case", "reopenConfirm": "Reopen this case?"
+  },
+  "employees": {
+    "new": "New employee", "newBody": "The employee gets an email with a link to set a password.", "create": "Create employee", "account": "Account", "emailHint": "Changing it logs the person out and sends a new link.",
+    "sendInvite": "Send setup link", "sendReset": "Send reset link", "sendConfirm": "Send a new link? Earlier links stop working.", "resetMfa": "Reset two-step login", "resetMfaConfirm": "Reset two-step login? The person is logged out and must set it up again.",
+    "deactivate": "Deactivate account", "deactivateConfirm": "Deactivate this account? The person is logged out at once.", "activate": "Activate account", "activateConfirm": "Let this person log in again?",
+    "rolesConfirm": "Change what this person can do?", "students": "Assigned students", "noStudents": "No students are assigned.", "reassign": "This person still has {students} assigned students and {tasks} open tasks. Please reassign them."
+  },
+  "roles": {
+    "intro": "Choose what each role can do. Super Admin always has every permission.", "permissions": "Permissions", "confirm": "Change this role for everyone who has it?",
+    "super_admin": "Super Admin", "director": "Director", "ops_manager": "Operations Manager", "counselor": "Counselor", "admission_officer": "Admission Officer", "document_officer": "Document Officer", "scholarship_officer": "Scholarship Officer", "visa_officer": "Visa Officer"
+  },
+  "permissions": {
+    "employees_manage": "Manage employee accounts", "roles_manage": "Manage roles", "settings_manage": "Manage settings", "students_create": "Register students", "students_view_all": "View all students", "students_view_assigned": "View assigned students",
+    "students_update": "Edit students", "students_assign": "Assign employees", "students_complete": "Complete cases", "checklist_manage": "Manage document checklists", "documents_review": "Review documents", "documents_upload_for_student": "Upload for students",
+    "recognition_manage": "Manage recognition steps", "universities_manage": "Manage universities", "applications_manage": "Manage applications", "applications_visibility": "Control what students see", "scholarships_manage": "Manage scholarships",
+    "preenrolment_manage": "Manage enrolment requests", "appointments_manage": "Manage embassy appointments", "summaries_manage": "Manage final summaries", "summaries_release": "Release final summaries",
+    "arrival_checklist_manage": "Manage arrival checklists", "tasks_manage": "Manage tasks", "reports_view": "View reports", "exports_run": "Export data", "audit_view": "View the audit log"
+  },
+  "responsibilities": { "counselor": "Counselor", "document": "Documents", "admission": "Admission", "scholarship": "Scholarships", "visa": "Visa" },
+  "degrees": { "bachelor": "Bachelor’s", "master": "Master’s" },
+  "formats": { "pdf": "PDF", "image": "Photo (JPG or PNG)" },
+  "documents": {
+    "intro": "Upload each document. We check it and tell you if something is wrong.", "required": "Required", "pdfRule": "PDF, up to 3 MB", "imageRule": "JPG or PNG, up to 2 MB", "upload": "Upload", "uploadFor": "Upload for the student", "open": "Open file",
+    "version": "Version {number}", "purged": "File removed, kept in the backup", "byStaff": "uploaded by staff", "approve": "Approve", "approveConfirm": "Approve this document?", "reject": "Reject", "noteHint": "The student can see this. Say what to fix.",
+    "notNeeded": "Mark as not required", "needed": "Mark as required again", "recognition": "Recognition steps", "startRecognition": "Start recognition steps", "addItem": "Add a document"
+  },
+  "documentTypes": {
+    "passport_or_national_id": "Passport or National ID", "high_school_transcript": "High school transcript", "university_entrance_score": "University entrance score", "english_proficiency": "Proof of English", "photo": "Photo",
+    "extracurricular_certificates": "Extracurricular certificates", "recommendation_letters": "At least two recommendation letters", "cv": "Updated CV", "motivation_letter": "Motivation letter", "study_plan": "Study plan or essay",
+    "bachelor_transcript": "Bachelor’s transcript", "temporary_bachelor_degree": "Temporary bachelor’s degree"
+  },
+  "reasons": {
+    "blurry": "The file is blurry.", "page_missing": "A page is missing.", "cut_off": "Part of the page is cut off.", "wrong_document": "This is a different document.", "expired": "The document has expired.", "not_readable": "The file cannot be read.", "other": "Another problem."
+  },
+  "steps": { "issuer_verification": "Issuer verification", "translation": "Translation", "legalization": "Legalization", "comparability_statement": "Comparability statement", "university_acceptance": "University acceptance" },
+  "applications": {
+    "intro": "To add one, open a student.", "new": "New application", "empty": "No applications yet.", "noIntakes": "Add an intake for this degree under Universities first.", "inPreparation": "{count, plural, one {One application is in preparation.} other {# applications are in preparation.}}",
+    "universityHidden": "University not shown yet", "courseHidden": "Not shown yet", "details": "Details", "visibility": "What the student sees", "visibilityConfirm": "Change what the student sees? They may be notified.",
+    "lettersHint": "Acceptance and rejection letters also need the result to be released.", "letters": "Letters", "noLetters": "No letters yet.", "addLetter": "Add a letter", "history": "Status history"
+  },
+  "visibility": { "auto": "Automatic: shown once submitted", "released": "Always shown", "hidden": "Never shown" },
+  "letters": { "acceptance_letter": "Acceptance letter", "rejection_letter": "Rejection letter", "eligibility_letter": "Eligibility letter", "other": "Other letter" },
+  "directory": { "intro": "Add a new academic year instead of changing an old one.", "years": "Academic years", "addYear": "Add academic year", "universities": "Universities", "addUniversity": "Add university", "courses": "Courses", "addCourse": "Add course", "intakes": "Intakes and deadlines", "addIntake": "Add intake" },
+  "scholarships": { "intro": "Regional authorities and their yearly programs.", "authorities": "Authorities", "addAuthority": "Add authority", "programs": "Yearly programs", "addProgram": "Add program", "documentsHint": "One document per line.", "noCases": "No scholarship cases yet.", "newCase": "New scholarship case", "noPrograms": "Add a program under Scholarships first." },
+  "visa": {
+    "noPreEnrolment": "It can start once a university accepts the student.", "startPreEnrolment": "Start enrolment request for {university}", "needsValidation": "An appointment can be confirmed only after the enrolment request is validated.", "newAppointment": "New appointment",
+    "confirmation": "Appointment confirmation", "timeHint": "Addis Ababa time.", "noSummary": "No summary yet.", "newSummary": "Upload a summary", "markReady": "Mark as ready", "release": "Release to student", "releaseConfirm": "Release this summary? The student can open it at once.", "withdraw": "Withdraw", "withdrawConfirm": "Hide this summary from the student again?"
+  },
+  "arrival": { "empty": "No items yet.", "addStandard": "Add the standard items", "add": "Add an item" },
+  "arrivalItems": { "university_enrolment": "Final university enrolment", "tax_code": "Tax code (codice fiscale)", "residence_permit": "Residence permit application", "housing": "Housing", "health_insurance": "Health insurance" },
+  "tasks": { "empty": "No tasks.", "new": "New task", "show": "Show", "mine": "Only mine", "closed_too": "Closed ones too" },
+  "taskTypes": { "review_document": "Review a document", "application_deadline_soon": "Application deadline soon", "scholarship_deadline_soon": "Scholarship deadline soon", "overdue_document_review": "Document review is overdue", "appointment_reminder": "Embassy appointment soon" },
+  "notifications": { "empty": "No notifications.", "event": "Update", "new": "New", "markRead": "Mark all as read" },
+  "events": {
+    "document_approved": "A document was approved", "document_rejected": "A document needs a new file", "application_updated": "An application was updated", "letter_released": "A letter is ready to open", "scholarship_updated": "A scholarship was updated",
+    "pre_enrolment_updated": "Your enrolment request was updated", "appointment_updated": "Your embassy appointment was updated", "appointment_reminder": "Your embassy appointment is soon", "summary_released": "Your final summary is ready", "arrival_updated": "Your arrival checklist was updated",
+    "student_assigned": "A student was assigned to you", "task_assigned": "A task was assigned to you"
+  },
+  "reports": { "export": "Export {name}", "count": "Count", "workload": "Workload", "students": "Students", "documents": "Documents", "applications": "Applications", "scholarships": "Scholarships", "preEnrolment": "Enrolment requests", "appointments": "Embassy appointments", "tasks": "Tasks" },
+  "audit": { "intro": "A permanent record of changes, logins and file downloads.", "action": "Action", "record": "Record type", "actor": "Person", "details": "Details" },
+  "backups": { "title": "Backups", "none": "No backup recorded yet.", "record": "Record a backup", "database": "Database", "storage": "Files", "full": "Database and files", "restore_drill": "Restore test" },
+  "settings": {
+    "storage": "File storage", "purgeBody": "{count, plural, =0 {No old files can be removed. Files are kept until a newer backup is recorded.} one {One old file version is safe in a backup and can be removed.} other {# old file versions are safe in a backup and can be removed.}}",
+    "purge": "Remove old versions", "purgeConfirm": "{count, plural, one {Permanently remove one old file?} other {Permanently remove # old files?}} The current and previous versions stay.", "jobs": "Daily jobs", "jobsBody": "Creates deadline tasks and reminders, sends waiting emails and removes unused uploads.", "runJobs": "Run now"
+  },
+  "status": {
+    "active": "Active", "completed": "Completed", "deactivated": "Deactivated", "missing": "Missing", "processing": "Processing", "under_review": "Under review", "approved": "Approved", "rejected": "Rejected", "not_required": "Not required",
+    "pending": "Pending", "in_progress": "In progress", "done": "Done", "blocked": "Blocked", "not_needed": "Not needed", "planned": "Planned", "researching": "Researching", "preparing": "Preparing", "waiting_for_documents": "Waiting for documents",
+    "ready_to_submit": "Ready to submit", "submitted": "Submitted", "additional_information_requested": "More information requested", "accepted": "Accepted", "withdrawn": "Withdrawn", "closed": "Closed", "not_started": "Not started", "checking_requirements": "Checking requirements",
+    "provisional_ranking": "Provisional ranking", "eligible": "Eligible", "ineligible": "Not eligible", "appeal_submitted": "Appeal submitted", "final_result": "Final result", "further_action_required": "Action needed", "under_university_review": "Under university review",
+    "validated": "Validated", "not_scheduled": "Not scheduled", "request_in_progress": "Request in progress", "obtained": "Confirmed", "rescheduled": "Rescheduled", "attended": "Attended", "cancelled": "Cancelled", "draft": "Draft", "ready": "Ready", "released": "Released",
+    "open": "Open", "low": "Low", "normal": "Normal", "high": "High", "urgent": "Urgent", "started": "Started", "succeeded": "Succeeded", "failed": "Failed"
+  },
+  "fields": {
+    "email": "Email", "password": "Password", "newPassword": "New password", "repeatPassword": "Repeat the new password", "currentPassword": "Current password", "code": "Code", "full_name": "Full name", "phone": "Phone", "preferred_language": "Preferred language", "roles": "Roles",
+    "degree_level": "Degree", "counselor": "Counselor", "field_of_study": "Field of study", "intake": "Intake", "notes": "Internal notes", "case_status": "Case status", "student_number": "Student number", "student": "Student", "completed_at": "Completed at", "status": "Status", "date": "Date",
+    "staff_id": "Employee", "responsibility": "Responsibility", "assigned_at": "Assigned", "unassigned_at": "Ended", "file": "File", "document": "Document", "uploaded_at": "Uploaded", "reason_key": "Reason", "note": "Note", "step": "Step", "reference": "Reference", "completed_on": "Completed on",
+    "custom_label": "Document name", "allowed_format": "File type", "is_required": "Required", "university": "University", "course": "Course", "year": "Academic year", "deadline": "Deadline", "assigned_officer": "Responsible officer", "course_intake_id": "Course and intake",
+    "internal_ref": "Internal reference", "external_ref": "University or authority reference", "submitted_on": "Submitted on", "eligibility_letter_on": "Eligibility letter received on", "decision_on": "Decision on", "file_kind": "Letter type", "changed_by": "Changed by",
+    "visibility_mode": "Visibility", "hide_university": "Hide the university", "hide_course": "Hide the course", "hide_reference": "Hide the reference", "release_result": "Release the result", "release_letters": "Release letters", "visible": "Visible to the student", "released": "Released to the student",
+    "label": "Name", "starts_on": "Starts on", "ends_on": "Ends on", "is_active": "Current year", "rules_notes": "Ministry rules", "rules_source_url": "Link to the rules", "name": "Name", "city": "City", "region": "Region", "website_url": "Website", "university_id": "University", "language": "Language",
+    "course_id": "Course", "academic_year_id": "Academic year", "opens_on": "Opens on", "pre_evaluation_deadline": "Pre-evaluation deadline", "preenrolment_deadline": "Enrolment request deadline", "source_url": "Source link", "verified_on": "Checked on", "authority": "Authority", "authority_id": "Authority",
+    "program": "Program", "program_id": "Program", "ranking_date": "Ranking date", "appeal_deadline": "Appeal deadline", "requirements": "Requirements", "required_documents": "Required documents", "ranking_position": "Ranking position", "appeal_notes": "Appeal notes", "result_notes": "Result",
+    "universitaly_ref": "Universitaly reference", "validated_on": "Validated on", "additional_request": "Information requested", "student_note": "Note for the student", "appointment_at": "Date and time", "embassy": "Embassy", "location": "Location", "instructions": "Instructions",
+    "title": "Title", "due_on": "Due on", "owner_id": "Owner", "completion_notes": "Completion notes", "task": "Task", "assigned_to": "Assigned to", "priority": "Priority", "description": "Description", "backup_type": "Type"
+  },
+  "messages": {
+    "saved": "Saved.", "signing_in": "Logging you in...", "reset_sent": "If this email has an account, a link is on its way.", "password_set": "Your password is set. Please log in.", "mfa_on": "Two-step login is on.", "link_sent": "Saved. The link was sent.",
+    "account_active": "The account is active.", "account_inactive": "The account is deactivated.", "uploaded": "Uploaded.", "jobs_done": "Done."
+  },
+  "errors": {
+    "unexpected": "Something went wrong. Please try again.", "signed_out": "You are logged out. Please log in again.", "forbidden": "You do not have permission for this.", "check_fields": "Please check the marked fields.", "required": "This is required.", "invalid": "Please check this value.",
+    "too_long": "This is too long.", "too_short": "Use at least 12 characters.", "no_match": "The passwords do not match.", "login_failed": "Login failed. Check your email and password, or try again in 15 minutes.", "link_invalid": "This link no longer works. Ask for a new one.",
+    "wrong_password": "The current password is not correct.", "wrong_code": "That code did not work. Wait for a new one and try again.", "duplicate": "This already exists.", "rule": "This change is not allowed.", "email_failed": "Saved, but the email could not be sent. Try sending the link again.",
+    "not_yourself": "You cannot change this for your own account.", "needs_accepted": "The application must be accepted first.", "needs_validated": "The enrolment request must be validated first.", "has_pre_enrolment": "This application has an active enrolment request. Close that first.",
+    "has_appointment": "An embassy appointment depends on this. Cancel it first.", "needs_assignee": "An active student needs at least one employee. Assign someone else first.", "document_locked": "This document cannot be replaced now.", "review_outdated": "A newer file was uploaded. Reload the page.",
+    "case_not_active": "This case is not active.", "nothing_to_do": "There is nothing to remove.", "file_missing": "Choose a file.", "file_too_large": "The file is too large.", "file_wrong_type": "This file type is not accepted.", "file_corrupt": "The file is damaged. Save it again and retry.",
+    "file_encrypted": "The PDF is protected by a password. Remove it and retry."
+  },
+  "emails": {
+    "greeting": "Hello,", "invite": { "subject": "Set up your YG Italy account", "body": "An account was created for you. Use this link within 72 hours to set your password.", "button": "Set password" },
+    "password_reset": { "subject": "Reset your YG Italy password", "body": "Use this link within 1 hour to set a new password. If you did not ask for this, ignore this email.", "button": "Set new password" },
+    "update": { "subject": "You have an update from YG Italy", "body": "There is an update on your case. Log in to see it.", "button": "See the update" }
   }
 }
