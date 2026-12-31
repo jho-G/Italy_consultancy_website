@@ -10,3 +10,5 @@ next-env.d.ts
 !.env.example
 .dev.vars
 .DS_Store
+test-results/
+playwright-report/

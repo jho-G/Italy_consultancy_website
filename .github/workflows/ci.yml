@@ -65,3 +65,31 @@ jobs:
       - name: Stop local Postgres
         if: always()
         run: npm run db:stop
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Start local Postgres and Storage
+        run: npm run local:start
+
+      - name: Browser tests in English and Amharic, phone and desktop
+        run: npm run test:e2e
+
+      - name: Stop local services
+        if: always()
+        run: npm run db:stop
