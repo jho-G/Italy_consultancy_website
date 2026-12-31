@@ -10,7 +10,9 @@ vi.mock("pg", () => ({
   Client: vi.fn(),
   Pool: class {
     connect = connect;
+    on = vi.fn();
   },
+  types: { setTypeParser: vi.fn(), builtins: { DATE: 1082 } },
 }));
 
 import { withAppUser } from "@/lib/db";

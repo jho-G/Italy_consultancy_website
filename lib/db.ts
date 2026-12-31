@@ -1,4 +1,4 @@
-import { Client, Pool, type ClientBase } from "pg";
+import { Client, Pool, types, type ClientBase } from "pg";
 import { z } from "zod";
 import { getDatabaseEnv } from "@/lib/env";
 
@@ -13,60 +13,56 @@ export type AppDbRole = "app_staff" | "app_student";
 const appRoleSchema = z.enum(["app_staff", "app_student"]);
 const uuidSchema = z.uuid();
 
-/**
- * Returns a shared pool for local Node development.
- * Pass `connectionString` explicitly when running on Cloudflare Workers with Hyperdrive.
- */
-export function getDbPool(connectionString?: string): Pool {
-  if (connectionString) {
-    return new Pool({ connectionString, max: 5, connectionTimeoutMillis: 3_000 });
-  }
+// Keep SQL dates as "YYYY-MM-DD" text. The driver's default turns them into
+// local midnight, which can move them to another day.
+types.setTypeParser(types.builtins.DATE, (value) => value);
+
+/** Shared pool for Node. Workers cannot share sockets between requests. */
+function getDbPool(): Pool {
   if (!globalForDb.__ygDbPool) {
-    globalForDb.__ygDbPool = new Pool({
+    const pool = new Pool({
       connectionString: getDatabaseEnv().DATABASE_URL,
       max: 5,
       connectionTimeoutMillis: 3_000,
     });
+    // Without a listener, an idle connection that drops would crash the process.
+    pool.on("error", (error) => console.error("[db] idle connection failed:", error.message));
+    globalForDb.__ygDbPool = pool;
   }
   return globalForDb.__ygDbPool;
 }
 
-/**
- * Runs a callback inside a transaction scoped to a restricted PostgreSQL role
- * and transaction-local `app.user_id` so RLS policies always know the caller
- * (SRS v2.2 NFR-016).
- */
-export async function withAppUser<T>(
-  options: { userId: string; role: AppDbRole; connectionString?: string },
+const isWorkers = typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+
+async function workersConnectionString(): Promise<string> {
+  const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+  const env = getCloudflareContext().env as { HYPERDRIVE?: { connectionString: string } };
+  return env.HYPERDRIVE?.connectionString ?? getDatabaseEnv().DATABASE_URL;
+}
+
+async function openClient(): Promise<{ client: ClientBase; close: (broken: boolean) => Promise<void> }> {
+  if (isWorkers) {
+    const client = new Client({ connectionString: await workersConnectionString(), connectionTimeoutMillis: 3_000 });
+    await client.connect();
+    return { client, close: () => client.end().catch(() => {}) };
+  }
+  const client = await getDbPool().connect();
+  // A broken connection is destroyed instead of going back to the pool.
+  return { client, close: async (broken) => client.release(broken) };
+}
+
+/** `role` goes into SQL as text, so callers may only pass the constants below. */
+async function inTransaction<T>(
+  role: AppDbRole | "app_auth_service" | "app_jobs",
+  userId: string | null,
   fn: (client: ClientBase) => Promise<T>,
 ): Promise<T> {
-  const userId = uuidSchema.parse(options.userId);
-  const role = appRoleSchema.parse(options.role);
-
-  let client: ClientBase;
-  let cleanup: (broken: boolean) => Promise<void>;
-
-  if (options.connectionString) {
-    const standalone = new Client({
-      connectionString: options.connectionString,
-      connectionTimeoutMillis: 3_000,
-    });
-    await standalone.connect();
-    client = standalone;
-    cleanup = () => standalone.end().catch(() => {});
-  } else {
-    const pooled = await getDbPool().connect();
-    client = pooled;
-    // A broken connection is destroyed instead of going back to the pool.
-    cleanup = async (broken) => pooled.release(broken);
-  }
-
+  const { client, close } = await openClient();
   let broken = false;
   try {
     await client.query("BEGIN");
-    // Role name is strictly validated against the appRoleSchema enum allow-list.
     await client.query(`SET LOCAL ROLE ${role}`);
-    await client.query("SELECT set_config('app.user_id', $1, true)", [userId]);
+    if (userId) await client.query("SELECT set_config('app.user_id', $1, true)", [userId]);
     const result = await fn(client);
     // If fn swallowed a query error, PostgreSQL answers COMMIT with ROLLBACK.
     const { command } = await client.query("COMMIT");
@@ -80,18 +76,36 @@ export async function withAppUser<T>(
     });
     throw error;
   } finally {
-    await cleanup(broken);
+    await close(broken);
   }
 }
 
-/** Opens a short-lived connection, runs `SELECT 1`, and always closes cleanly. */
-export async function checkDatabaseConnection(connectionString?: string): Promise<void> {
-  const targetUrl = connectionString ?? getDatabaseEnv().DATABASE_URL;
-  const client = new Client({ connectionString: targetUrl, connectionTimeoutMillis: 3_000 });
+/**
+ * Runs a callback inside a transaction scoped to a restricted PostgreSQL role
+ * and transaction-local `app.user_id` so RLS policies always know the caller
+ * (SRS v2.2 NFR-016).
+ */
+export async function withAppUser<T>(
+  options: { userId: string; role: AppDbRole },
+  fn: (client: ClientBase) => Promise<T>,
+): Promise<T> {
+  return inTransaction(appRoleSchema.parse(options.role), uuidSchema.parse(options.userId), fn);
+}
+
+/** Login, tokens and MFA only. Never use it to serve portal data. */
+export const withAuthService = <T>(fn: (client: ClientBase) => Promise<T>) => inTransaction("app_auth_service", null, fn);
+
+/** Scheduled jobs and the email queue. This role can only call job functions. */
+export const withJobs = <T>(fn: (client: ClientBase) => Promise<T>) => inTransaction("app_jobs", null, fn);
+
+/** Checks that the database answers, using the same connection path as requests. */
+export async function checkDatabaseConnection(): Promise<void> {
+  const { client, close } = await openClient();
+  let broken = true;
   try {
-    await client.connect();
     await client.query("SELECT 1");
+    broken = false;
   } finally {
-    await client.end().catch(() => {});
+    await close(broken);
   }
 }

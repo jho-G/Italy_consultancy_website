@@ -10,9 +10,12 @@ export const defaultLocale: Locale = "en";
  */
 export const publishedLocales: readonly Locale[] = ["en"];
 
-/** Drafted languages can be previewed with `npm run dev`, never in a build. */
-export const routableLocales: readonly Locale[] =
-  process.env.NODE_ENV === "development" ? locales : publishedLocales;
+/**
+ * Drafted languages can be previewed with `npm run dev`, never in a normal
+ * build. Only the browser tests set the variable, to check drafts early.
+ */
+const previewDrafts = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_TEST_DRAFT_LOCALES === "1";
+export const routableLocales: readonly Locale[] = previewDrafts ? locales : publishedLocales;
 
 export function isLocale(value: string | undefined): value is Locale {
   return locales.some((locale) => locale === value);

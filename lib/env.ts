@@ -19,8 +19,9 @@ export const databaseEnvSchema = z.object({
 export const authEnvSchema = z.object({
   NEXTAUTH_URL: z.url("NEXTAUTH_URL must be a valid URL"),
   NEXTAUTH_SECRET: z.string().min(32, "NEXTAUTH_SECRET must be at least 32 characters"),
-  GOOGLE_CLIENT_ID: z.string().min(1).optional(),
-  GOOGLE_CLIENT_SECRET: z.string().min(1).optional(),
+  // Left empty in .env files when Google login is not set up.
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
   MFA_ENCRYPTION_KEY: z.string().min(32, "MFA_ENCRYPTION_KEY must be at least 32 characters"),
 });
 
@@ -33,6 +34,11 @@ export const storageEnvSchema = z.object({
 export const emailEnvSchema = z.object({
   RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.string().min(1),
+  RESEND_API_URL: z.url().default("https://api.resend.com"),
+});
+
+export const jobsEnvSchema = z.object({
+  CRON_SECRET: z.string().min(32, "CRON_SECRET must be at least 32 characters"),
 });
 
 type EnvSource = Record<string, string | undefined>;
@@ -75,8 +81,17 @@ export function parseEmailEnv(env: EnvSource) {
   return parsed.data;
 }
 
+export function parseJobsEnv(env: EnvSource) {
+  const parsed = jobsEnvSchema.safeParse(env);
+  if (!parsed.success) {
+    throw new Error(`Invalid jobs environment: ${formatIssues(parsed.error)}`);
+  }
+  return parsed.data;
+}
+
 /** Lazy getters so static builds don't fail before runtime secrets exist. */
 export const getDatabaseEnv = () => parseDatabaseEnv(process.env);
 export const getAuthEnv = () => parseAuthEnv(process.env);
 export const getStorageEnv = () => parseStorageEnv(process.env);
 export const getEmailEnv = () => parseEmailEnv(process.env);
+export const getJobsEnv = () => parseJobsEnv(process.env);
