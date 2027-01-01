@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "yg-italy-website",
-  "main": ".open-next/worker.js",
+  // Must match the Worker in the Cloudflare dashboard. It deploys from the dev branch and uses the staging database.
+  "name": "italy-consultancy-website",
+  "main": "cloudflare-worker.mjs",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": [
     "nodejs_compat"
@@ -13,11 +14,29 @@
   "observability": {
     "enabled": true
   },
+  // Daily tasks and reminders (FR-046), at 06:00 in Addis Ababa.
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+  // The staging database, through its restricted app_login user. The ID is not a secret.
+  // localConnectionString is only for running the Worker on a developer's computer.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "8039d3ac97054002a7d1ddf1c146c16e",
+      "localConnectionString": "postgresql://app_login:app_login@127.0.0.1:54332/postgres"
+    }
+  ],
   "env": {
     "staging": {
-      "name": "yg-italy-website-staging"
-      // Add after provisioning Supabase Hyperdrive:
-      // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<staging-hyperdrive-id>" }]
+      "name": "yg-italy-website-staging",
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "8039d3ac97054002a7d1ddf1c146c16e",
+          "localConnectionString": "postgresql://app_login:app_login@127.0.0.1:54332/postgres"
+        }
+      ]
     },
     "production": {
       "name": "yg-italy-website-production"
