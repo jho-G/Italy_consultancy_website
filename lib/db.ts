@@ -43,8 +43,19 @@ async function workersConnectionString(): Promise<string> {
 async function openClient(): Promise<{ client: ClientBase; close: (broken: boolean) => Promise<void> }> {
   if (isWorkers) {
     const client = new Client({ connectionString: await workersConnectionString(), connectionTimeoutMillis: 3_000 });
+    let closing = false;
+    // A Workers socket also reports an error when it closes. Without a listener that becomes an unhandled rejection.
+    client.on("error", (error) => {
+      if (!closing) console.error("[db] connection failed:", error.message);
+    });
     await client.connect();
-    return { client, close: () => client.end().catch(() => {}) };
+    return {
+      client,
+      close: async () => {
+        closing = true;
+        await client.end().catch(() => {});
+      },
+    };
   }
   const client = await getDbPool().connect();
   // A broken connection is destroyed instead of going back to the pool.
