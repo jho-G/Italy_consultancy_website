@@ -33,7 +33,7 @@ const AUTHORITIES = [
 // apps: [university, status]. The remaining fields are optional later steps.
 const STUDENTS = [
   { name: "Abel Tesfaye", degree: "bachelor", field: "Computer Science", docs: "rrmmm" },
-  { name: "Bethlehem Assefa", degree: "bachelor", field: "Economics", docs: "axrmm" },
+  { name: "Bethlehem Assefa", login: "student", degree: "bachelor", field: "Economics", docs: "axrmm" },
   { name: "Caleb Worku", degree: "master", field: "Data Science", docs: "ammmmmmm" },
   { name: "Eden Getachew", degree: "bachelor", field: "Biomedical Engineering", docs: "aaaar" },
   { name: "Fitsum Abebe", degree: "master", field: "Public Health", docs: "aaaraaam", apps: [["milan", "waiting_for_documents"]] },
@@ -116,9 +116,10 @@ export function buildDemo({ passwordHashes }) {
     const studentId = id(`student:${number}`);
     const profileId = id(`profile:${number}`);
     const started = -(75 - number * 2);
-    const email = `${student.name.toLowerCase().replace(" ", ".")}@student.example`;
+    const email = student.login ? `${student.login}@demo.example` : `${student.name.toLowerCase().replace(" ", ".")}@student.example`;
     actAs("admin");
     add(`INSERT INTO public.profiles (id, email, full_name, kind) VALUES ('${profileId}', ${text(email)}, ${text(student.name)}, 'student')`);
+    if (student.login) add(`INSERT INTO app_auth.credentials (user_id, password_hash) VALUES ('${profileId}', ${text(passwordHashes[student.login])})`);
     add(`INSERT INTO public.students (id, profile_id, student_number, phone, degree_level, field_of_study, intake, created_by, created_at)
       VALUES ('${studentId}', '${profileId}', 'ITA-2027-${String(number).padStart(4, "0")}', '+251 900 000 0${String(number).padStart(2, "0")}', '${student.degree}', ${text(student.field)}, '2027/2028', '${id("staff:admin")}', ${at(started)})`);
     // Hana, the demo employee, looks after most students.

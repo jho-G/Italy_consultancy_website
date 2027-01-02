@@ -18,12 +18,12 @@ const supabase = (...args) => execFileSync("npx", ["supabase", ...args], { encod
 
 /** Kept outside the repository and reused, so the logins survive a reset. */
 function readLogins() {
-  if (!existsSync(LOGINS)) {
-    const password = () => `Italy-${randomBytes(3).toString("hex")}-${randomBytes(3).toString("hex")}`;
-    const logins = { admin: { email: "admin@demo.example", password: password() }, hana: { email: "employee@demo.example", password: password() } };
-    writeFileSync(LOGINS, JSON.stringify(logins, null, 2), { mode: 0o600 });
+  const logins = existsSync(LOGINS) ? JSON.parse(readFileSync(LOGINS, "utf8")) : {};
+  for (const [key, email] of [["admin", "admin@demo.example"], ["hana", "employee@demo.example"], ["student", "student@demo.example"]]) {
+    logins[key] ??= { email, password: `Italy-${randomBytes(3).toString("hex")}-${randomBytes(3).toString("hex")}` };
   }
-  return JSON.parse(readFileSync(LOGINS, "utf8"));
+  writeFileSync(LOGINS, JSON.stringify(logins, null, 2), { mode: 0o600 });
+  return logins;
 }
 
 /** Lighter than the real setting, so logins fit Cloudflare's free plan. Fine for random demo passwords only. */
@@ -106,7 +106,8 @@ async function uploadFiles(files) {
 }
 
 const logins = readLogins();
-const { files, sql } = buildDemo({ passwordHashes: { admin: demoHash(logins.admin.password), hana: demoHash(logins.hana.password) } });
+const passwordHashes = Object.fromEntries(Object.entries(logins).map(([key, { password }]) => [key, demoHash(password)]));
+const { files, sql } = buildDemo({ passwordHashes });
 const folder = mkdtempSync(join(tmpdir(), "yg-demo-"));
 try {
   const sqlFile = join(folder, "reset.sql");
