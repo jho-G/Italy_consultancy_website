@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import { Photo } from "@/components/ui/photo";
-import { Placeholder } from "@/components/ui/placeholder";
 import { TelegramButton } from "@/components/ui/telegram-button";
 import { businessFacts } from "@/lib/business-facts";
 import { PlanCard } from "./plan-card";
@@ -18,9 +17,7 @@ export function Hero() {
           <div className="animate-rise" style={{ animationDelay: "120ms" }}>
             <p className="mx-auto max-w-lg pt-6 body-2 md:title-2">{t("subtitle")}</p>
             <TelegramButton className="mt-6" />
-            <p className="pt-4 caption-1">
-              {businessFacts.studentsPlaced ?? <Placeholder name="students_placed" />} {t("proof")}
-            </p>
+            {businessFacts.studentsPlaced && <p className="pt-4 caption-1">{businessFacts.studentsPlaced} {t("proof")}</p>}
           </div>
         </div>
         <PlanCard />

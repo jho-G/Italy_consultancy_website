@@ -8,7 +8,6 @@ import { Hero } from "@/components/landing/hero";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { Journey } from "@/components/landing/journey";
 import { Problem } from "@/components/landing/problem";
-import { Proof } from "@/components/landing/proof";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 import { Tagline } from "@/components/landing/tagline";
@@ -39,7 +38,6 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <Benefits />
         <Tagline text={t("tagline")} />
         <HowItWorks />
-        <Proof />
         <Faq />
         <FinalCta />
       </main>

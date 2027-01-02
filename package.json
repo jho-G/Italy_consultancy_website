@@ -22,7 +22,9 @@
     "db:test": "supabase test db",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare preview",
-    "cf:deploy:staging": "opennextjs-cloudflare deploy --env staging"
+    "cf:deploy:staging": "opennextjs-cloudflare deploy --env staging",
+    "demo:deploy": "node scripts/demo-deploy.mjs",
+    "demo:reset": "node scripts/demo-reset.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.34",

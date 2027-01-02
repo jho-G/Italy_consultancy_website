@@ -1,5 +1,5 @@
 /** Used for canonical links and social previews. Change it here when the site gets its own domain. */
-const liveUrl = "https://italy-consultancy-website.yohanneshailegiorgis0.workers.dev";
+const liveUrl = "https://yg-italy-demo.yohanneshailegiorgis0.workers.dev";
 
 export const siteConfig = {
   name: "YG Italy",

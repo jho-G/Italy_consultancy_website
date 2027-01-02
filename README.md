@@ -46,6 +46,15 @@ The last two build their own `yg_test_*` databases and never touch your local da
 Health check: `/api/health` returns `200 {"status":"ok","db":"ok"}` when PostgreSQL is reachable.
 Cloudflare Workers: `npm run cf:build`, `npm run cf:preview`, `npm run cf:deploy:staging`.
 
+## Demo site
+
+This `demo` branch is a frozen copy for showing clients. Do not merge it into `dev`, and do not merge `dev` into it before a meeting.
+
+- `npm run demo:reset` restores the invented data. It can only reach the `yg-italy-demo` project. The logins are saved in `~/yg-italy-demo-logins.json`.
+- `npm run demo:deploy` publishes this branch to the `yg-italy-demo` Worker.
+- The admin is a Director with every permission, only in the demo database, so no two-step login is needed. Emails are never sent.
+- A free Supabase project pauses after about a week without use. Open the demo the day before a meeting.
+
 ## Before launch
 
 - Fill in `lib/business-facts.ts`. While any fact is missing, the page shows marked placeholders and asks search engines not to index it.

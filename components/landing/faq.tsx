@@ -1,7 +1,6 @@
 import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import { Photo } from "@/components/ui/photo";
-import { Placeholder } from "@/components/ui/placeholder";
 import { Reveal } from "@/components/ui/reveal";
 import { businessFacts } from "@/lib/business-facts";
 import { buildFaqJsonLd, faqKeys, serializeJsonLd } from "@/lib/faq";
@@ -17,7 +16,7 @@ export function Faq() {
       answer: key === "price" ? `${answer} ${price ?? ""}`.trim() : answer,
     };
   });
-  // Leave the price question out of search data until there is a real price.
+  // The demo leaves the price question out until there is a real price.
   const confirmed = entries.filter(({ key }) => key !== "price" || price !== null);
 
   return (
@@ -35,7 +34,7 @@ export function Faq() {
           </div>
         </div>
         <div className="flex flex-col gap-3">
-          {entries.map(({ key, question, answer }, index) => (
+          {confirmed.map(({ key, question, answer }, index) => (
             <details key={key} className="group rounded-2xl bg-mist px-6" open={index === 0}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 rounded-md py-6 heading-6 transition-colors hover:text-brand active:text-brand-deep [&::-webkit-details-marker]:hidden">
                 {question}
@@ -46,7 +45,7 @@ export function Faq() {
                 />
               </summary>
               <p className="max-w-170 pb-6 text-muted">
-                {answer} {key === "price" && price === null && <Placeholder name="price" />}
+                {answer}
               </p>
             </details>
           ))}

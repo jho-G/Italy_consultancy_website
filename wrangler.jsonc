@@ -38,6 +38,20 @@
         }
       ]
     },
+    // The client demo: its own database with invented data. It has no daily jobs or emails.
+    "demo": {
+      "name": "yg-italy-demo",
+      "triggers": { "crons": [] },
+      // Runs next to the database in London, which makes the portal pages faster.
+      "placement": { "region": "aws:eu-west-2" },
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "df4a9449b9e941af9122657b34ab12f2",
+          "localConnectionString": "postgresql://app_login:app_login@127.0.0.1:54332/postgres"
+        }
+      ]
+    },
     "production": {
       "name": "yg-italy-website-production"
       // Add after provisioning Supabase Hyperdrive:
