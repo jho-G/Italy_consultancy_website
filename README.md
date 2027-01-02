@@ -49,7 +49,7 @@ Cloudflare Workers: `npm run cf:build`, `npm run cf:preview`, `npm run cf:deploy
 ## Before launch
 
 - Fill in `lib/business-facts.ts`. While any fact is missing, the page shows marked placeholders and asks search engines not to index it.
-- Set `NEXT_PUBLIC_SITE_URL` to the public address when building.
+- When the site gets its own domain, update `liveUrl` in `lib/site-config.ts` and the `NEXTAUTH_URL` secret.
 - Confirm the contact details in `lib/site-config.ts`.
 - Have the privacy policy and terms reviewed.
 - Amharic: have a native speaker review `messages/am.json` and `messages/portal/am.json`, then add `"am"` to `publishedLocales` in `i18n/config.ts`. Until then, preview it at `/am` with `npm run dev`.
